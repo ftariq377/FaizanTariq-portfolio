@@ -1,1223 +1,232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<script>try{if(localStorage.getItem("ft-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1322">
-
-<title>Faizan Tariq | Operations, Implementation and Process Improvement</title>
-<meta name="description" content="Faizan Tariq is a Senior Operations Associate at a U.S. restaurant-technology platform. He takes 6–7 restaurants live every week (12 live, zero churn), raised on-time payroll from 50–60% to 95%, cut menu setup from 6–7 to 2–4 hours and reduced open support tickets by 35%. Industrial Engineering graduate based in Islamabad, Pakistan.">
+<meta name="theme-color" content="#C3CFCE">
+<title>Faizan Tariq | Senior Operations Associate</title>
+<meta name="description" content="Faizan Tariq leads an eight-member operations team that has launched 42 restaurants since August 2026 with zero churn. On-time payroll up from 50–60% to 95%, open tickets down 35%.">
 <meta name="author" content="Faizan Tariq">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://faizantariq.ftariq377.workers.dev/">
-
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Faizan Tariq | Operations, Implementation and Process Improvement">
-<meta property="og:description" content="Takes 6–7 restaurants live a week with zero churn across 12 go-lives. On-time payroll up from 50–60% to 95%. Menu setup down from 6–7 hours to 2–4. Open tickets down 35%.">
+<meta property="og:title" content="Faizan Tariq | Senior Operations Associate">
+<meta property="og:description" content="42 restaurants launched as a team with zero churn. On-time payroll up from 50–60% to 95%. Open tickets down 35%. Walk the floor.">
 <meta property="og:url" content="https://faizantariq.ftariq377.workers.dev/">
 <meta property="og:image" content="https://faizantariq.ftariq377.workers.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Faizan Tariq | Operations, Implementation and Process Improvement">
-<meta property="og:locale" content="en_US">
-<meta property="profile:first_name" content="Faizan">
-<meta property="profile:last_name" content="Tariq">
-
+<meta property="og:image:alt" content="A scale model of an operations floor beside the name Faizan Tariq">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Faizan Tariq | Operations, Implementation and Process Improvement">
-<meta name="twitter:description" content="Restaurant-tech operations: 12 go-lives with zero churn, payroll on time 95% of runs, menu setup down from 6–7 hours to 2–4.">
-<meta name="twitter:image" content="https://faizantariq.ftariq377.workers.dev/og-image.png">
-
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&display=swap">
-<link rel="preload" as="image" href="faizan.webp" type="image/webp">
-
+<link rel="preload" href="fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-
+<script src="main.js" type="module"></script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Faizan Tariq",
-  "jobTitle": "Senior Operations Associate",
-  "email": "mailto:ftariq377@gmail.com",
-  "telephone": "+923335566750",
-  "url": "https://faizantariq.ftariq377.workers.dev/",
-  "image": "https://faizantariq.ftariq377.workers.dev/faizan.png",
-  "sameAs": ["https://www.linkedin.com/in/faizan-tariq-59b028254"],
-  "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK" },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Özyeğin University", "address": "Istanbul, Türkiye" },
-  "knowsLanguage": ["English", "Urdu", "Turkish"],
-  "knowsAbout": ["Restaurant Technology Operations", "Implementation and Go-Live", "Process Improvement",
-    "Business Analysis", "Requirements Gathering", "Quality Assurance", "ERPNext", "Point-of-Sale Systems",
-    "Supply Chain", "Financial Reporting", "Workflow Automation", "Advanced Excel", "Jira", "n8n", "Python"],
-  "worksFor": { "@type": "Organization", "name": "AIO App" }
-}
+{"@context":"https://schema.org","@type":"Person","name":"Faizan Tariq","jobTitle":"Senior Operations Associate","email":"mailto:ftariq377@gmail.com","url":"https://faizantariq.ftariq377.workers.dev/","image":"https://faizantariq.ftariq377.workers.dev/faizan.png","sameAs":["https://www.linkedin.com/in/faizan-tariq-59b028254"],"address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Özyeğin University"},"knowsLanguage":["English","Urdu","Turkish"],"knowsAbout":["Restaurant technology operations","Implementation and go-live","Process improvement","Workflow automation","Requirements gathering","ERPNext","Jira","n8n","Python"],"worksFor":{"@type":"Organization","name":"AIO App"}}
 </script>
 </head>
-
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="floor" aria-hidden="true"></canvas>
 
-<div class="boot" id="boot" aria-hidden="true">
-  <div class="boot__inner">
-    <span class="boot__mark">FT</span>
-    <div class="boot__bar"><i id="bootBar"></i></div>
-    <span class="boot__pct mono" id="bootPct">000</span>
-  </div>
-</div>
-
-<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
-
-<header class="nav" id="nav">
-  <a class="nav__mark" href="#top" aria-label="Faizan Tariq, back to top">
-    <span class="nav__glyph" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M12 2 21 7v10l-9 5-9-5V7z"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/>
-      </svg>
-    </span>
-    <span class="nav__name">Faizan&nbsp;Tariq</span>
-  </a>
-
-  <nav class="nav__links" id="navLinks" aria-label="Section navigation">
-    <a href="#profile">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#work">Work</a>
-    <a href="#skills">Skills</a>
-    <a href="#education">Education</a>
+<header class="top">
+  <a class="name" href="#top">Faizan Tariq</a>
+  <nav class="rail" aria-label="Sections">
+    <a href="#queue">Queue</a>
+    <a href="#payroll">Payroll</a>
+    <a href="#hours">Hours</a>
+    <a href="#catering">Catering</a>
+    <a href="#launches">Launches</a>
+    <a href="#history">History</a>
+    <a href="#hire">Hire me for</a>
     <a href="#contact">Contact</a>
-    <button type="button" class="nav__ql" data-qv>Quick view</button>
-    <button type="button" class="nav__ql" data-cv>View CV</button>
   </nav>
-
-  <div class="nav__tools">
-    <button class="palette-trigger mono" id="paletteTrigger" aria-label="Open quick navigation">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-      </svg>
-      <span class="palette-trigger__key">⌘K</span>
-    </button>
-    <button class="quick-btn" id="qvOpen" type="button" aria-haspopup="dialog"><span class="quick-btn__dot" aria-hidden="true"></span>Quick view</button>
-    <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode"><span aria-hidden="true"></span></button>
-    <button class="btn btn--sm btn--primary magnetic" type="button" data-cv aria-haspopup="dialog"><span>View CV</span></button>
-  </div>
-
-  <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-    <span></span><span></span>
-  </button>
+  <button class="btn small" type="button" data-cv>View CV</button>
 </header>
 
-<aside class="rail" id="rail" aria-hidden="true">
-  <span class="rail__label mono">SECTION</span>
-  <ol class="rail__list mono" id="railList"></ol>
-  <span class="rail__meter"><i id="railMeter"></i></span>
-</aside>
-
 <main id="main">
-
-<section class="hero" id="top">
-  <canvas class="hero__canvas" id="graph" aria-hidden="true"></canvas>
-  <div class="hero__veil" aria-hidden="true"></div>
-
-  <div class="hero__content">
-    <p class="eyebrow mono reveal">
-      <span class="dot" aria-hidden="true"></span>Open to new roles <span class="sep" aria-hidden="true"></span> Islamabad, Pakistan
-    </p>
-
-    <h1 class="hero__title">
-      <span class="line"><span>Faizan</span></span>
-      <span class="line"><span>Tariq</span></span>
-    </h1>
-
-    <p class="hero__role reveal">
-      Senior Operations Associate in restaurant technology
-      <span class="sep" aria-hidden="true"></span>
-      <span>Industrial Engineering graduate</span>
-    </p>
-
-    <p class="hero__lede reveal">
-      I take restaurants live across menu, payroll, POS, kiosks and delivery platforms, and I build the
-      dashboards and automations that keep operations on time.
-    </p>
-
-    <div class="hero__cta reveal">
-      <button class="btn btn--primary magnetic" type="button" data-cv aria-haspopup="dialog">
-        <span>View CV</span>
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
-        </svg>
-      </button>
-      <button class="btn magnetic" type="button" id="tourStart">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        <span>60-second tour</span>
-      </button>
+  <section class="hero" id="top" data-stop="overview">
+    <div class="intro">
+      <h1>Faizan Tariq</h1>
+      <p class="role">Senior Operations Associate, AIO App</p>
+      <p class="lead">I lead an eight-member team that has launched 42 restaurants since August 2026, with zero churn. This floor is a model of that work and the problems before it. Every block, clock and shopfront is a real number.</p>
+      <div class="actions">
+        <a class="btn" href="#queue">Walk the floor</a>
+        <button class="btn quiet" type="button" data-cv>View CV</button>
+      </div>
+      <p class="where">Islamabad, Pakistan. Open to relocation.</p>
     </div>
+    <div class="pins" id="pins"></div>
+  </section>
 
-    <dl class="hero__stats reveal">
-      <div><dt>Restaurants taken live, zero churn</dt><dd class="mono"><span data-count="12">12</span></dd></div>
-      <div><dt>New restaurants deployed per week</dt><dd class="mono"><span>6–7</span></dd></div>
-      <div><dt>On-time payroll, up from 50–60%</dt><dd class="mono"><span data-count="95">95</span>%</dd></div>
-      <div><dt>Fewer open support tickets</dt><dd class="mono"><span data-count="35">35</span>%</dd></div>
-    </dl>
-  </div>
-
-  <span class="hero__scroll mono" aria-hidden="true">SCROLL</span>
-</section>
-
-<div class="ticker" aria-label="Key results">
-  <div class="ticker__track">
-    <span>12 go-lives, 0 churned</span><span>Payroll on time 50–60% → 95%</span><span>Menu setup 6–7h → 2–4h</span>
-    <span>Open tickets 320 → 208</span><span>Approvals 5h → 1–3h</span><span>Pizza clients 3 → 12</span>
-    <span>350 U.S. dealerships reported daily</span><span>10 direct reports managed</span><span>Vendors 95% on time</span>
-    <span aria-hidden="true">12 go-lives, 0 churned</span><span aria-hidden="true">Payroll on time 50–60% → 95%</span><span aria-hidden="true">Menu setup 6–7h → 2–4h</span>
-    <span aria-hidden="true">Open tickets 320 → 208</span><span aria-hidden="true">Approvals 5h → 1–3h</span><span aria-hidden="true">Pizza clients 3 → 12</span>
-    <span aria-hidden="true">350 U.S. dealerships reported daily</span><span aria-hidden="true">10 direct reports managed</span><span aria-hidden="true">Vendors 95% on time</span>
-  </div>
-</div>
-
-<section class="section" id="profile" data-rail="About">
-  <div class="section__head">
-    <span class="tag mono">About</span>
-    <h2 class="h2">Trained to model systems.<br>Employed to make them work.</h2>
-  </div>
-
-  <div class="about">
-    <div class="about__body">
-      <p class="lead">
-        Industrial Engineering at Özyeğin University gave me the modelling half of the job:
-        simulation, optimisation and process design. Every role since has been the other half: running
-        real operations where the data is messy, the sites are live, and someone is waiting on a
-        payroll run.
-      </p>
-      <p>
-        Today I'm a Senior Operations Associate at AIO App, a restaurant-technology platform serving
-        65 live U.S. locations. I lead a four-person team that takes 6–7 new restaurants live every
-        week across menu, payroll, catering, POS, kiosks and DoorDash, Uber Eats and Grubhub.
-        Twelve so far, with zero churn. I own pre-launch QA and lead requirements for a new Catering
-        Module with our product managers.
-      </p>
-      <p>
-        Before that: daily financial reporting for 350 U.S. automotive dealerships, an ERPNext rollout,
-        and managing a ten-person team. The through-line is consistent: learn the system properly,
-        find where the time is actually lost, and replace the manual step with something that reports itself.
-      </p>
-    </div>
-
-    <aside class="about__side">
-      <figure class="portrait" id="portrait">
-        <span class="portrait__halo" aria-hidden="true"></span>
-        <span class="portrait__ring" aria-hidden="true"></span>
-        <span class="portrait__arc" aria-hidden="true">
-          <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="95"/></svg>
-        </span>
-        <picture>
-          <source srcset="faizan.webp" type="image/webp">
-          <img src="faizan.png" alt="Faizan Tariq" width="640" height="640"
-               loading="lazy" decoding="async">
-        </picture>
-      </figure>
-
-      <ul class="facts">
-        <li><span class="mono">Role</span><b>Senior Operations Associate</b></li>
-        <li><span class="mono">Degree</span><b>BSc Industrial Engineering</b></li>
-        <li><span class="mono">Teams</span><b>Leads 4 <span class="sep" aria-hidden="true"></span> previously managed 10</b></li>
-        <li><span class="mono">Based</span><b>Islamabad, Pakistan</b></li>
-        <li><span class="mono">Markets</span><b>United States <span class="sep" aria-hidden="true"></span> Pakistan <span class="sep" aria-hidden="true"></span> Türkiye</b></li>
-        <li><span class="mono">Languages</span><b>English (IELTS 7.5) <span class="sep" aria-hidden="true"></span> Urdu <span class="sep" aria-hidden="true"></span> Turkish</b></li>
-      </ul>
-    </aside>
-  </div>
-
-  <div class="subsec" id="approach">
-    <h3 class="subsec__title">Four rules I work by</h3>
-    <p class="subsec__note">Each one came out of a specific job.</p>
-  </div>
-  <ol class="principles">
-    <li class="principle">
-      <span class="principle__no mono">01</span>
-      <h3>Learn the system before touching it.</h3>
-      <p>On the ERPNext rollout I ran data migration, UAT and system testing before proposing a single
-        change. Understanding inventory, stock, payroll, permissions and workflow controls first is
-        what made the automation safe to ship.</p>
-      <span class="principle__src mono">OneScreen <span class="sep" aria-hidden="true"></span> ERPNext</span>
-    </li>
-    <li class="principle">
-      <span class="principle__no mono">02</span>
-      <h3>Make the work report itself.</h3>
-      <p>Payroll deadlines were being missed because nothing tracked them in one place. A dashboard with
-        automated alerts took on-time payroll from 50–60% to 95%, and the status is visible without anyone asking.</p>
-      <span class="principle__src mono">AIO App <span class="sep" aria-hidden="true"></span> Payroll &amp; Jira</span>
-    </li>
-    <li class="principle">
-      <span class="principle__no mono">03</span>
-      <h3>Automate the step people dread.</h3>
-      <p>Approvals were the bottleneck, so that's where the n8n and Python workflow went, plus server
-        scripts for deadlines, reminders and missing-document checks. About five hours became one to three.</p>
-      <span class="principle__src mono">OneScreen <span class="sep" aria-hidden="true"></span> n8n + Python</span>
-    </li>
-    <li class="principle">
-      <span class="principle__no mono">04</span>
-      <h3>Nothing goes live untested.</h3>
-      <p>Every restaurant is checked across POS, kiosks, online ordering and KitchenHub before launch, and
-        at-risk accounts get their menu issues fixed first. Twelve go-lives so far, none churned.</p>
-      <span class="principle__src mono">AIO App <span class="sep" aria-hidden="true"></span> Pre-launch QA</span>
-    </li>
-  </ol>
-</section>
-
-<section class="section" id="experience" data-rail="Experience">
-  <div class="section__head">
-    <span class="tag mono">Experience</span>
-    <h2 class="h2">Six employers. One job:<br>make it run.</h2>
-  </div>
-
-  <div class="evidence" id="evidence" hidden>
-    <span class="mono">Showing where</span>
-    <b id="evidenceLabel"></b>
-    <span class="mono">was used</span>
-    <button type="button" id="evidenceClear" class="mono">Clear</button>
-  </div>
-
-  <article class="promo reveal" data-role-id="aio" id="promo">
-    <header class="promo__head">
-      <div>
-        <h3 class="promo__org">AIO App</h3>
-        <p class="promo__meta">Restaurant management technology <span class="sep" aria-hidden="true"></span> Islamabad, Pakistan, on U.S. time zones</p>
+  <section class="stop" id="queue" data-stop="queue">
+    <article class="ticket">
+      <p class="stub"><span>AIO App, Jira</span><span>Still clearing</span></p>
+      <h2>Sort the queue</h2>
+      <p>Hardware, software and other issues sat in one unstructured backlog. Nobody could see what was fixed, what was waiting or what was urgent.</p>
+      <p>I built a Jira dashboard in two to three weeks that showed status and priority. I presented it to the Head of Operations, product managers, and the AI and engineering teams, and we agreed what to fix first.</p>
+      <p class="result"><b>320 <i aria-label="to">→</i> 208</b><span>open tickets, down 35%</span></p>
+      <div class="switch" role="group" aria-label="Show the ticket queue before or after" data-switch="queue">
+        <button type="button" value="0" aria-pressed="false">Before</button>
+        <button type="button" value="1" aria-pressed="true">After</button>
       </div>
-      <span class="promo__badge"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>Promoted within ten months</span>
-    </header>
+      <p class="key">Each block is one open ticket.</p>
+    </article>
+  </section>
 
-    <div class="promo__path" role="tablist" aria-label="Roles at AIO App">
-      <button class="promo__step" type="button" role="tab" aria-selected="false" aria-controls="promoAssoc" data-step="0">
-        <small>Oct 2025 to Aug 2026</small><b>Operations Associate</b><span>Payroll, menus and support</span>
-      </button>
-      <span class="promo__link" aria-hidden="true"><i></i></span>
-      <button class="promo__step" type="button" role="tab" aria-selected="true" aria-controls="promoSenior" data-step="1">
-        <small>Aug 2026 to present</small><b>Senior Operations Associate</b><span>Leads a team of four</span>
-      </button>
-    </div>
-
-    <div class="promo__panel" id="promoSenior" role="tabpanel">
-      <p class="tl__scope mono"><span>Scope</span>65 live locations <span class="sep" aria-hidden="true"></span> 6–7 go-lives / week <span class="sep" aria-hidden="true"></span> 4-person team <span class="sep" aria-hidden="true"></span> 72 demo accounts tracked</p>
-      <ul>
-          <li>Own end-to-end delivery of <b>6–7 new restaurant accounts per week</b> from post-onboarding through go-live, leading a four-person team through work assignment, training and quality review.</li>
-          <li>Take each restaurant live within <b>2–3 weeks</b> across menu, payroll, catering (where required), marketing, inventory and third-party delivery (DoorDash, Uber Eats, Grubhub).</li>
-          <li>Took <b>12 restaurants live with zero churn</b> to date; resolved menu issues for at-risk accounts to support retention.</li>
-          <li>Own pre-launch QA across POS, kiosks, online ordering and KitchenHub integrations; serve as primary owner and escalation point for assigned demo and live restaurants.</li>
-          <li>Lead requirements for a new <b>Catering Module</b>: research U.S. catering workflows, document required features and define the module structure with product managers.</li>
-          <li>Built and maintain a web-based dashboard, deployed on company servers, tracking <b>72 prospect demo accounts</b> for sales and leadership.</li>
-        </ul>
-      <ul class="tl__tools chips"><li>POS &amp; kiosks</li><li>KitchenHub</li><li>QA</li><li>Requirements</li><li>Team leadership</li></ul>
-    </div>
-    <div class="promo__panel" id="promoAssoc" role="tabpanel" hidden>
-      <p class="tl__scope mono"><span>Scope</span>19 payroll restaurants <span class="sep" aria-hidden="true"></span> California brands <span class="sep" aria-hidden="true"></span> 3 interns trained</p>
-      <ul>
-          <li>Raised <b>on-time payroll from 50–60% to 95%</b> across 19 restaurants by building a web-based payroll dashboard with automated alerts for pay cycles, paydays, approval deadlines and time zones.</li>
-          <li>Cut average <b>menu creation time from 6–7 hours to 2–4 hours</b> by researching use cases and writing feature requests that drove a full revamp of the menu management tool.</li>
-          <li>Reduced <b>open support tickets by 35% (320 to 208)</b> with a live Jira dashboard segmenting bugs and feature requests by priority, status, module, product and assignee.</li>
-          <li>Designed and coded a pizza-ordering interface with real-time visual configuration, integrated across POS, kiosk and online ordering with product and engineering; <b>pizza clients grew from 3 to 12</b> after launch.</li>
-          <li>Delivered daily operational support for POS, kiosk, digital ordering, menu, payment, payroll, inventory and marketing for California-based brands; onboarded and trained three interns.</li>
-        </ul>
-      <ul class="tl__tools chips"><li>Jira</li><li>Claude Code</li><li>Dashboards</li><li>POS integration</li></ul>
-    </div>
-  </article>
-
-  <h3 class="exp__sub">Earlier roles</h3>
-  <ol class="timeline" id="timeline">
-    <li class="tl" data-role-id="coopable">
-      <span class="tl__node" aria-hidden="true"></span>
-      <div class="tl__meta">
-        <span class="tl__date mono">Nov 2025 to Aug 2026</span>
-        <span class="tl__place mono">Remote <span class="sep" aria-hidden="true"></span> U.S. client</span>
+  <section class="stop" id="payroll" data-stop="payroll">
+    <article class="ticket">
+      <p class="stub"><span>AIO App, payroll</span><span>Running</span></p>
+      <h2>Make payday</h2>
+      <p>Payroll for 19 U.S. client restaurants kept missing its deadlines. Timecards and tip data were missing, setups were incomplete, and labour laws and time zones differed from one restaurant to the next.</p>
+      <p>I built a web dashboard in about three weeks that sends automated alerts for pay cycles, paydays and approval deadlines. Improvement showed after about two months.</p>
+      <p class="result"><b>50–60% <i aria-label="to">→</i> 95%</b><span>of payroll completed on time</span></p>
+      <div class="switch" role="group" aria-label="Show payroll before or after" data-switch="payroll">
+        <button type="button" value="0" aria-pressed="false">Before</button>
+        <button type="button" value="1" aria-pressed="true">After</button>
       </div>
-      <div class="tl__card is-collapsed">
-        <header>
-          <h3>Financial Reporting &amp; Billing Operations Associate <span class="pill mono">Part-time contract</span></h3>
-          <p class="tl__org">Coopable <span>Automotive co-op reimbursement services</span></p>
-          <p class="tl__scope mono"><span>Scope</span>350 dealerships <span class="sep" aria-hidden="true"></span> 8–10 reports daily <span class="sep" aria-hidden="true"></span> billing, payments &amp; claims</p>
-        </header>
-        <ul>
-          <li>Produced and validated <b>8–10 daily Excel financial and invoice reports</b> covering billing, payments, claims and marketing funds for <b>350 U.S. automotive dealerships</b>, delivered on schedule while the dealership base grew 38%.</li>
-          <li>Introduced monthly and quarterly claims and marketing-fund forecasts by dealership in response to dealership requests, using XLOOKUP, SUMIF and moving averages; analysed claims by vendor to identify vendors yet to submit.</li>
-          <li>Reconciled reports and resolved discrepancies before submission; documented end-to-end reporting and billing workflows.</li>
-        </ul>
-        <button type="button" class="tl__more mono" aria-expanded="false">Show all 3</button>
-        <ul class="tl__tools chips"><li>Advanced Excel</li><li>Forecasting</li><li>Reconciliation</li></ul>
+      <p class="key">One clock per restaurant. Each lamp is 5% of payroll on time.</p>
+    </article>
+  </section>
+
+  <section class="stop" id="hours" data-stop="hours">
+    <article class="ticket">
+      <p class="stub"><span>AIO App and OneScreen</span><span>Closed</span></p>
+      <h2>Cut the hours</h2>
+      <p>Building one restaurant menu took most of a working day. I researched real use cases and wrote the feature requests that drove a full revamp of the menu tool.</p>
+      <p class="result"><b>6–7h <i aria-label="to">→</i> 2–4h</b><span>to build a menu</span></p>
+      <p>At OneScreen, each approval cycle ran for about five hours. I automated the workflow in n8n and Python.</p>
+      <p class="result"><b>5h <i aria-label="to">→</i> 1–3h</b><span>per approval cycle</span></p>
+      <div class="switch" role="group" aria-label="Show hours before or after" data-switch="hours">
+        <button type="button" value="0" aria-pressed="false">Before</button>
+        <button type="button" value="1" aria-pressed="true">After</button>
       </div>
-    </li>
+      <p class="key">Each slab is one hour. Pale slabs show the range.</p>
+    </article>
+  </section>
 
-    <li class="tl" data-role-id="onescreen">
-      <span class="tl__node" aria-hidden="true"></span>
-      <div class="tl__meta">
-        <span class="tl__date mono">Aug 2025 to Oct 2025</span>
-        <span class="tl__place mono">Islamabad, PK</span>
+  <section class="stop" id="catering" data-stop="catering">
+    <article class="ticket">
+      <p class="stub"><span>AIO App, product</span><span>In progress</span></p>
+      <h2>Design what’s next</h2>
+      <p>I lead AIO App’s new Catering Module as its main point of contact, and mentor a junior colleague on the project.</p>
+      <div class="steps" role="group" aria-label="Catering Module work" data-switch="catering">
+        <button type="button" value="0" aria-pressed="true"><b>Research</b><span>How U.S. restaurants run catering</span></button>
+        <button type="button" value="1" aria-pressed="false"><b>Map</b><span>The module’s structure, laid out visually in Notion</span></button>
+        <button type="button" value="2" aria-pressed="false"><b>Define</b><span>Required features, with product managers</span></button>
       </div>
-      <div class="tl__card is-collapsed">
-        <header>
-          <h3>Supply Chain Analyst</h3>
-          <p class="tl__org">OneScreen <span>Interactive display technology</span></p>
-          <p class="tl__scope mono"><span>Scope</span>5 ERP users <span class="sep" aria-hidden="true"></span> 5 regional vendors <span class="sep" aria-hidden="true"></span> full rollout lifecycle</p>
-        </header>
-        <ul>
-          <li>Cut <b>approval cycle time from about 5 hours to 1–3 hours</b> by building an n8n and Python workflow automation.</li>
-          <li>Supported a production ERPNext rollout for five supply chain users under senior-manager oversight, covering inventory, stock, payroll, shipping, tracking, roles and permissions, and workflow controls.</li>
-          <li>Completed data migration, UAT, system testing and end-user training; configured server scripts for deadlines, reminders and missing-document checks.</li>
-          <li>Coordinated five regional vendors to <b>95% on-time delivery</b>; maintained Shopify catalogues for U.S. online ordering.</li>
-        </ul>
-        <button type="button" class="tl__more mono" aria-expanded="false">Show all 4</button>
-        <ul class="tl__tools chips"><li>ERPNext</li><li>n8n</li><li>Python</li><li>UAT</li><li>Shopify</li></ul>
-      </div>
-    </li>
+      <p class="key">Still a wireframe, because it isn’t built yet. Choose a stage to light it up.</p>
+    </article>
+  </section>
 
-    <li class="tl" data-role-id="skilledforce">
-      <span class="tl__node" aria-hidden="true"></span>
-      <div class="tl__meta">
-        <span class="tl__date mono">Dec 2024 to Aug 2025</span>
-        <span class="tl__place mono">Islamabad, PK</span>
-      </div>
-      <div class="tl__card is-collapsed">
-        <header>
-          <h3>Operations Lead</h3>
-          <p class="tl__org">SkilledForce <span>Remote talent solutions <span class="sep" aria-hidden="true"></span> ~40 employees</span></p>
-          <p class="tl__scope mono"><span>Scope</span>62 active U.S. clients <span class="sep" aria-hidden="true"></span> 10 direct reports <span class="sep" aria-hidden="true"></span> reported to the COO</p>
-        </header>
-        <ul>
-          <li>Managed <b>10 full-time direct reports</b> delivering LinkedIn, CV development and networking services to 62 active U.S. clients.</li>
-          <li>Increased <b>tasks completed per week by 32%</b> (March–June 2025) by introducing workload allocation, KPI monitoring and weekly reporting in GoHighLevel and Hubstaff.</li>
-          <li>Reduced departmental operating expenses by <b>15%</b> by eliminating redundant software subscriptions and managing budgeting and reconciliation in Excel.</li>
-        </ul>
-        <button type="button" class="tl__more mono" aria-expanded="false">Show all 3</button>
-        <ul class="tl__tools chips"><li>GoHighLevel</li><li>Hubstaff</li><li>KPI reporting</li><li>Budgeting</li></ul>
-      </div>
-    </li>
+  <section class="stop last" id="launches" data-stop="launches">
+    <article class="ticket">
+      <p class="stub"><span>AIO App, launches</span><span>3–4 a week</span></p>
+      <h2>Open the doors</h2>
+      <p>Each launch goes from post-onboarding to live in two to three weeks: menu, payroll, marketing, inventory and delivery platforms. Nothing opens until POS, kiosks, online ordering and KitchenHub pass my checks.</p>
+      <p>The team I lead has grown from four to eight. The platform now has more than 300 live accounts.</p>
+      <p class="result"><b><output id="launched" for="scrub">42</output> open</b><span>launched as a team since August 2026, none lost</span></p>
+      <label class="scrub"><span>Open them yourself</span><input type="range" id="scrub" min="0" max="42" value="42"></label>
+      <p class="key">Each shopfront is one restaurant.</p>
+    </article>
+  </section>
 
-    <li class="tl" data-role-id="facto">
-      <span class="tl__node" aria-hidden="true"></span>
-      <div class="tl__meta">
-        <span class="tl__date mono">May 2024 to Aug 2024</span>
-        <span class="tl__place mono">Istanbul, Türkiye</span>
-      </div>
-      <div class="tl__card">
-        <header>
-          <h3>Investments Associate</h3>
-          <p class="tl__org">Facto Investments <span>Financial services</span></p>
-          <p class="tl__scope mono"><span>Scope</span>3 client accounts <span class="sep" aria-hidden="true"></span> research presentations</p>
-        </header>
-        <ul>
-          <li>Prepared client presentations from senior analysts' market research and indicator-based trading analysis; presented findings to three client accounts alongside senior staff and managed follow-up communication.</li>
-        </ul>
-      </div>
-    </li>
-
-    <li class="tl" data-role-id="phoenix">
-      <span class="tl__node" aria-hidden="true"></span>
-      <div class="tl__meta">
-        <span class="tl__date mono">Jun 2023 to Aug 2023</span>
-        <span class="tl__place mono">Islamabad, PK</span>
-      </div>
-      <div class="tl__card">
-        <header>
-          <h3>Business Analyst Intern</h3>
-          <p class="tl__org">The Phoenix Practice <span>Dental practice</span></p>
-          <p class="tl__scope mono"><span>Scope</span>Newly launched clinic <span class="sep" aria-hidden="true"></span> pricing, discounts &amp; service costs</p>
-        </header>
-        <ul>
-          <li>Modelled pricing, discount and service-cost scenarios in Python for a newly launched dental clinic using data validation and cost analysis, identifying a more sustainable balance between customer-acquisition offers and profitability.</li>
-        </ul>
-        <ul class="tl__tools chips"><li>Python</li><li>Cost analysis</li><li>Data validation</li></ul>
-      </div>
-    </li>
-
-  </ol>
-</section>
-
-<section class="section" id="work" data-rail="Work">
-  <div class="section__head">
-    <span class="tag mono">Selected work</span>
-    <h2 class="h2">The job, live.<br>And what changed.</h2>
-  </div>
-
-  <div class="work__live" id="pipeline">
-    <div class="subsec">
-      <h3 class="subsec__title">From signed to serving in two to three weeks</h3>
-      <p class="subsec__note">Every new restaurant moves through the same seven stages. Select a stage to see what happens there.</p>
-    </div>
-    <div class="pipe reveal" id="pipe">
-    <div class="pipe__stats">
-      <div><span class="mono">Intake</span><b>6–7</b><em>new restaurants / week</em></div>
-      <div><span class="mono">Time to live</span><b>2–3</b><em>weeks each</em></div>
-      <div><span class="mono">Taken live</span><b><span id="pipeLive">12</span></b><em>restaurants</em></div>
-      <div><span class="mono">Churned</span><b class="pipe__zero">0</b><em>to date</em></div>
-    </div>
-
-    <ol class="pipe__stages" id="pipeStages" style="--n:7">
-      <li tabindex="0" data-stage="0"><span class="mono">01</span><b>Handoff</b><p>Signed restaurant moves from sales and onboarding to operations. I own it from here to launch.</p></li>
-      <li tabindex="0" data-stage="1"><span class="mono">02</span><b>Menu</b><p>Menu built in the menu manager: 2–4 hours since the revamp, down from 6–7.</p></li>
-      <li tabindex="0" data-stage="2"><span class="mono">03</span><b>Payroll &amp; catering</b><p>Pay cycles, approval deadlines and time zones set up; catering configured where required.</p></li>
-      <li tabindex="0" data-stage="3"><span class="mono">04</span><b>Delivery &amp; marketing</b><p>DoorDash, Uber Eats and Grubhub connected through KitchenHub; marketing and inventory set up.</p></li>
-      <li tabindex="0" data-stage="4"><span class="mono">05</span><b>Pre-launch QA</b><p>POS, kiosks, online ordering and KitchenHub checked end to end before anything goes live.</p></li>
-      <li tabindex="0" data-stage="5"><span class="mono">06</span><b>Hardware deployment</b><p>POS terminals and kiosks set up and connected at the restaurant, ready for launch day.</p></li>
-      <li tabindex="0" data-stage="6"><span class="mono">07</span><b>Live</b><p>Restaurant serving customers, with me as the escalation point. 12 live so far, none churned.</p></li>
-    </ol>
-    <span class="pipe__progress" aria-hidden="true"><i id="pipeProgress"></i></span>
-    <div class="pipe__detail" id="pipeDetail" aria-live="polite">
-      <span class="mono pipe__detail-no" id="pipeDetailNo">Stage 01 of 07</span>
-      <b id="pipeDetailTitle">Handoff</b>
-      <p id="pipeDetailText">Signed restaurant moves from sales and onboarding to operations. I own it from here to launch.</p>
-    </div>
-
-    <div class="pipe__track" id="pipeTrack" aria-hidden="true">
-      <div class="pipe__board" id="pipeBoard"></div>
-    </div>
-
-    <div class="pipe__foot">
-      <span class="mono">Illustration of the workflow. The totals are real.</span>
-      <button type="button" class="race__run mono" id="pipeReplay">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        Replay
-      </button>
-    </div>
-  </div>
-  </div>
-
-  <div class="subsec">
-    <h3 class="subsec__title">Five problems, and what changed</h3>
-    <p class="subsec__note">Built inside employer systems, so there are no public links. Open any one for the full story.</p>
-  </div>
-
-
-  <div class="cases" id="cases">
-
-    <article class="case is-open">
-      <button class="case__head" aria-expanded="true" aria-controls="case1">
-        <span class="case__no mono">01</span>
-        <span class="case__titles">
-          <span class="case__title">Twelve go-lives, zero churn</span>
-          <span class="case__org mono">AIO App <span class="sep" aria-hidden="true"></span> Restaurant go-live ownership</span>
-        </span>
-        <span class="case__head-metric mono"><b>0</b> churned</span>
-        <span class="case__chev" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        </span>
-      </button>
-      <div class="case__panel" id="case1">
-        <div class="case__inner">
-          <div class="case__story">
-            <div class="case__block">
-              <span class="mono">Context</span>
-              <p>Six or seven newly signed restaurants arrive every week. Each needs menu, payroll, catering where required, marketing, inventory and DoorDash, Uber Eats and Grubhub set up before it can serve a single customer, usually over two to three weeks.</p>
-            </div>
-            <div class="case__block">
-              <span class="mono">What I did</span>
-              <p>Took ownership of delivery from post-onboarding to go-live: assigning work across a four-person team, personally handling the key accounts, running pre-launch QA across POS, kiosks, online ordering and KitchenHub, and fixing menu issues on accounts that showed churn risk.</p>
-            </div>
-            <div class="case__block">
-              <span class="mono">Result</span>
-              <p>Twelve restaurants taken live so far, and none of them has churned.</p>
-            </div>
-          </div>
-          <div class="case__panel-side">
-            <div class="liveboard" role="img" aria-label="12 restaurants live, 0 churned">
-              <span class="ba__label mono">Restaurants taken live</span>
-              <div class="liveboard__grid">
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
-              <div class="liveboard__foot mono"><span><b>12</b> live</span><span><b>0</b> churned</span></div>
-            </div>
-            <p class="case__stack mono">Go-live ownership <span class="sep" aria-hidden="true"></span> Pre-launch QA <span class="sep" aria-hidden="true"></span> KitchenHub <span class="sep" aria-hidden="true"></span> Team leadership</p>
-          </div>
+  <div class="paper">
+    <section id="history" class="history" aria-labelledby="h-history">
+      <div class="about">
+        <picture><source srcset="faizan.webp" type="image/webp"><img src="faizan.png" width="320" height="320" alt="Faizan Tariq" loading="lazy"></picture>
+        <div>
+          <h2 id="h-history">Work history</h2>
+          <p class="lead">I trained as an industrial engineer and have spent more than two years in software implementation, process improvement and reporting. I learn how a system really runs, find where the time goes, then build the tool that gives it back.</p>
         </div>
       </div>
-    </article>
-
-    <article class="case">
-      <button class="case__head" aria-expanded="false" aria-controls="case2">
-        <span class="case__no mono">02</span>
-        <span class="case__titles">
-          <span class="case__title">Nineteen payrolls, nineteen calendars</span>
-          <span class="case__org mono">AIO App <span class="sep" aria-hidden="true"></span> Payroll dashboard</span>
-        </span>
-        <span class="case__head-metric mono"><b>50–60% → 95%</b> on time</span>
-        <span class="case__chev" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        </span>
-      </button>
-      <div class="case__panel" id="case2">
-        <div class="case__inner">
-          <div class="case__story">
-            <div class="case__block">
-              <span class="mono">Context</span>
-              <p>Nineteen restaurants, each with its own pay cycle, payday, approval and policy deadlines and time zone. With nothing tracking them in one place, deadlines were being missed: only 50–60% of payroll ran on time.</p>
-            </div>
-            <div class="case__block">
-              <span class="mono">What I did</span>
-              <p>Worked with the payroll team to build a web-based dashboard, deployed on company servers, that centralises every location's cycle and deadlines and sends automated alerts to the right people before anything is missed.</p>
-            </div>
-            <div class="case__block">
-              <span class="mono">Result</span>
-              <p>On-time payroll rose to 95%. The remaining misses trace to customer-side, legal or customers' internal issues rather than to tracking.</p>
-            </div>
-          </div>
-          <div class="case__panel-side">
-            <div class="ba" data-before="60" data-after="95">
-              <span class="ba__label mono">Payroll runs completed on time</span>
-              <div class="ba__row">
-                <span class="ba__tag mono">Before</span>
-                <span class="ba__bar"><i class="ba__fill ba__fill--before"></i></span>
-                <b class="ba__val mono">50–60%</b>
-              </div>
-              <div class="ba__row">
-                <span class="ba__tag mono">After</span>
-                <span class="ba__bar"><i class="ba__fill ba__fill--after"></i></span>
-                <b class="ba__val mono">95%</b>
-              </div>
-              <span class="ba__delta mono">Before bar drawn at the top of the range</span>
-            </div>
-            <p class="case__stack mono">Web dashboard <span class="sep" aria-hidden="true"></span> Automated alerts <span class="sep" aria-hidden="true"></span> Claude Code <span class="sep" aria-hidden="true"></span> 19 locations</p>
-          </div>
-        </div>
+      <div class="jobs">
+        <details id="r-aio">
+          <summary><span class="job"><b>Senior Operations Associate</b><span>AIO App</span></span><span class="best">42 restaurants launched as a team, zero churn</span><span class="dates">Aug 2026 to now</span></summary>
+          <ul><li>Lead a team that has grown from four to eight and takes 3–4 new restaurants live per week.</li><li>Lead the new Catering Module and mentor a junior colleague on it.</li><li>Own pre-launch quality checks across POS, kiosks, online ordering and KitchenHub.</li><li>Act as escalation point for assigned accounts and personally manage key ones.</li><li>Built a web dashboard that tracked 72 prospect demo accounts for sales and leadership.</li></ul>
+        </details>
+        <details id="r-associate">
+          <summary><span class="job"><b>Operations Associate</b><span>AIO App</span></span><span class="best">On-time payroll up from 50–60% to 95%</span><span class="dates">Oct 2025 to Aug 2026</span></summary>
+          <ul><li>Built the Jira and payroll dashboards, and drove the menu tool revamp.</li><li>Designed and coded a pizza-ordering interface for POS, kiosk and online. Pizza clients grew from 3 to 12 after launch.</li><li>Supported California-based restaurant brands daily, and trained three interns.</li></ul>
+        </details>
+        <details id="r-coopable">
+          <summary><span class="job"><b>Financial Reporting &amp; Billing Operations Associate</b><span>Coopable, part-time contract</span></span><span class="best">Daily reports for 350 U.S. dealerships</span><span class="dates">Nov 2025 to Aug 2026</span></summary>
+          <ul><li>Produced and validated 8–10 Excel reports a day, on schedule while the dealership base grew 38%.</li><li>Built monthly and quarterly claims and marketing-fund forecasts by dealership.</li><li>Reconciled reports, resolved discrepancies and documented the billing workflow.</li></ul>
+        </details>
+        <details id="r-onescreen">
+          <summary><span class="job"><b>Supply Chain Analyst</b><span>OneScreen</span></span><span class="best">Approvals cut from five hours to 1–3</span><span class="dates">Aug 2025 to Oct 2025</span></summary>
+          <ul><li>Configured and supported the ERPNext rollout for five supply chain users, with guidance from senior staff.</li><li>Ran data migration, user acceptance testing and training, and automated approvals.</li><li>Coordinated five regional vendors, with 95% of deliveries on time.</li></ul>
+        </details>
+        <details id="r-skilledforce">
+          <summary><span class="job"><b>Operations Lead</b><span>SkilledForce</span></span><span class="best">32% more tasks completed per week</span><span class="dates">Dec 2024 to Aug 2025</span></summary>
+          <ul><li>Managed a team of 10 serving 62 active U.S. clients, reporting to the COO.</li><li>Raised weekly output by 32% between March and June 2025 with workload allocation and KPI tracking.</li><li>Cut departmental operating expenses by 15% by removing redundant software.</li></ul>
+        </details>
+        <details id="r-facto">
+          <summary><span class="job"><b>Investments Associate</b><span>Facto Investments, Istanbul</span></span><span class="best">Client presentations, alongside senior staff</span><span class="dates">May 2024 to Aug 2024</span></summary>
+          <ul><li>Prepared client presentations from senior analysts’ research.</li><li>Presented findings to three client accounts alongside senior staff, and managed follow-up.</li></ul>
+        </details>
+        <details id="r-phoenix">
+          <summary><span class="job"><b>Business Analyst Intern</b><span>The Phoenix Practice</span></span><span class="best">Pricing modelled in Python</span><span class="dates">Jun 2023 to Aug 2023</span></summary>
+          <ul><li>Modelled pricing, discounts and service costs for a newly launched dental clinic, to balance new-customer offers with profit.</li></ul>
+        </details>
       </div>
-    </article>
 
-    <article class="case">
-      <button class="case__head" aria-expanded="false" aria-controls="case3">
-        <span class="case__no mono">03</span>
-        <span class="case__titles">
-          <span class="case__title">A menu that took a working day</span>
-          <span class="case__org mono">AIO App <span class="sep" aria-hidden="true"></span> Menu-manager revamp</span>
-        </span>
-        <span class="case__head-metric mono"><b>6–7h → 2–4h</b> per menu</span>
-        <span class="case__chev" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        </span>
-      </button>
-      <div class="case__panel" id="case3">
-        <div class="case__inner">
-          <div class="case__story">
-            <div class="case__block">
-              <span class="mono">Context</span>
-              <p>Building a restaurant's menu in the menu manager took six to seven hours on average, and every new restaurant needs one before it can go live.</p>
-            </div>
-            <div class="case__block">
-              <span class="mono">What I did</span>
-              <p>From November 2025, worked with my lead manager to research real use cases, document what was slowing the process down and write the feature requests. Engineering implemented them and the menu manager was fully revamped in June 2026.</p>
-            </div>
-            <div class="case__block">
-              <span class="mono">Result</span>
-              <p>Average menu creation time dropped to two to four hours.</p>
-            </div>
-          </div>
-          <div class="case__panel-side">
-            <div class="race" data-a="6.5" data-b="3" data-a-final="6–7h" data-b-final="2–4h">
-              <span class="race__label mono">Menu build: press run</span>
-              <div class="race__lane">
-                <span class="race__tag mono">Before</span>
-                <span class="race__track"><i class="race__fill race__fill--manual"></i></span>
-                <b class="race__time mono" data-lane="manual">0.0h</b>
-              </div>
-              <div class="race__lane">
-                <span class="race__tag mono">After</span>
-                <span class="race__track"><i class="race__fill race__fill--auto"></i></span>
-                <b class="race__time mono" data-lane="auto">0.0h</b>
-              </div>
-              <button class="race__run mono" type="button">
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                Run comparison
-              </button>
-            </div>
-            <p class="case__stack mono">Use-case research <span class="sep" aria-hidden="true"></span> Feature requests <span class="sep" aria-hidden="true"></span> Requirements docs</p>
-          </div>
-        </div>
+      <h2 class="mid">Education</h2>
+      <div class="degree" id="r-education">
+        <p class="job"><b>BSc Industrial Engineering</b><span>Özyeğin University, Istanbul</span></p>
+        <p>40% merit scholarship. Final-year project for Fibabanka in a team of six, modelling server capacity and data transfer. <a href="fibabanka-capstone.pdf">Read the report (PDF, 2.5 MB)</a></p>
+        <p class="dates">Feb 2020 to Jun 2024</p>
       </div>
-    </article>
 
-    <article class="case">
-      <button class="case__head" aria-expanded="false" aria-controls="case4">
-        <span class="case__no mono">04</span>
-        <span class="case__titles">
-          <span class="case__title">A support queue nobody could see</span>
-          <span class="case__org mono">AIO App <span class="sep" aria-hidden="true"></span> Jira operations dashboard</span>
-        </span>
-        <span class="case__head-metric mono"><b>−35%</b> open tickets</span>
-        <span class="case__chev" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        </span>
-      </button>
-      <div class="case__panel" id="case4">
-        <div class="case__inner">
-          <div class="case__story">
-            <div class="case__block">
-              <span class="mono">Context</span>
-              <p>Bugs and feature requests arrived from live restaurants across POS, kiosk, ordering, payroll and inventory. With no single view of the queue, work got picked up by whoever escalated hardest rather than by what mattered most.</p>
-            </div>
-            <div class="case__block">
-              <span class="mono">What I did</span>
-              <p>Built a live Jira dashboard tracking every bug and feature request by priority, status, module, product and assignee, so developers could resolve strictly by priority and the backlog's real shape was visible to everyone.</p>
-            </div>
-            <div class="case__block">
-              <span class="mono">Result</span>
-              <p>Open tickets fell from 320 to 208, a 35% reduction.</p>
-            </div>
-          </div>
-          <div class="case__panel-side">
-            <div class="ba" data-before="320" data-after="208">
-              <span class="ba__label mono">Open tickets</span>
-              <div class="ba__row">
-                <span class="ba__tag mono">Before</span>
-                <span class="ba__bar"><i class="ba__fill ba__fill--before"></i></span>
-                <b class="ba__val mono">320</b>
-              </div>
-              <div class="ba__row">
-                <span class="ba__tag mono">After</span>
-                <span class="ba__bar"><i class="ba__fill ba__fill--after"></i></span>
-                <b class="ba__val mono">208</b>
-              </div>
-              <span class="ba__delta mono">−35%</span>
-            </div>
-            <p class="case__stack mono">Jira <span class="sep" aria-hidden="true"></span> Dashboard design <span class="sep" aria-hidden="true"></span> Priority triage</p>
-          </div>
-        </div>
+      <h2 class="mid">What I work with</h2>
+      <dl class="skills">
+        <div><dt>Automation and AI</dt><dd>n8n, Python, Claude Code for AI-assisted development, GitHub</dd></div>
+        <div><dt>Operations</dt><dd>Implementation and go-live, process improvement, quality assurance, KPI reporting, escalations</dd></div>
+        <div><dt>Systems</dt><dd>POS systems, KitchenHub, ERPNext, Jira, Notion, Asana, Shopify, GoHighLevel, Hubstaff</dd></div>
+        <div><dt>Analysis</dt><dd>Advanced Excel, Google Sheets, dashboards, forecasting, requirements gathering, process mapping, user acceptance testing</dd></div>
+        <div><dt>People</dt><dd>Team leadership, mentoring, training, stakeholder management</dd></div>
+        <div><dt>Languages</dt><dd>English (IELTS Academic 7.5), Urdu (native), Turkish (basic)</dd></div>
+      </dl>
+    </section>
+
+    <section id="hire" class="hire" aria-labelledby="h-hire">
+      <h2 id="h-hire">Hire me for</h2>
+      <p class="lead">Choose a role to see my three strongest results for it.</p>
+      <div class="picks" role="group" aria-label="Role" id="picks"></div>
+      <div class="ticket flat" id="fit" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="stop end" id="contact" data-stop="contact">
+    <article class="ticket">
+      <h2>Got a floor that needs running?</h2>
+      <p>Tell me what’s stuck. I’m based in Islamabad, open to relocation, and used to working across time zones.</p>
+      <p class="mail"><a href="mailto:ftariq377@gmail.com">ftariq377@gmail.com</a></p>
+      <div class="actions">
+        <button class="btn" type="button" id="copy">Copy email</button>
+        <a class="btn quiet" href="https://www.linkedin.com/in/faizan-tariq-59b028254" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="btn quiet" type="button" data-cv>View CV</button>
       </div>
+      <p class="key"><a href="tel:+923335566750">+92 333 5566750</a></p>
     </article>
-
-    <article class="case">
-      <button class="case__head" aria-expanded="false" aria-controls="case5">
-        <span class="case__no mono">05</span>
-        <span class="case__titles">
-          <span class="case__title">Five hours of approvals, every time</span>
-          <span class="case__org mono">OneScreen <span class="sep" aria-hidden="true"></span> n8n + Python workflow</span>
-        </span>
-        <span class="case__head-metric mono"><b>5h → 1–3h</b> per cycle</span>
-        <span class="case__chev" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        </span>
-      </button>
-      <div class="case__panel" id="case5">
-        <div class="case__inner">
-          <div class="case__story">
-            <div class="case__block">
-              <span class="mono">Context</span>
-              <p>During a production ERPNext rollout, approvals were the bottleneck: roughly five hours of manual handling per cycle, with deadlines and missing documents tracked by memory.</p>
-            </div>
-            <div class="case__block">
-              <span class="mono">What I did</span>
-              <p>Built an approval workflow in n8n and Python, and configured server scripts for deadlines, reminders and missing-document checks, alongside data migration, UAT, system testing and user training for five supply chain users.</p>
-            </div>
-            <div class="case__block">
-              <span class="mono">Result</span>
-              <p>Approval time dropped from about five hours to one to three. Vendor coordination across five regional suppliers held at 95% on-time delivery.</p>
-            </div>
-          </div>
-          <div class="case__panel-side">
-            <div class="race" id="race" data-a="5" data-b="2" data-a-final="5.0h" data-b-final="1–3h">
-              <span class="race__label mono">Approval cycle: press run</span>
-              <div class="race__lane">
-                <span class="race__tag mono">Manual</span>
-                <span class="race__track"><i class="race__fill race__fill--manual"></i></span>
-                <b class="race__time mono" data-lane="manual">0.0h</b>
-              </div>
-              <div class="race__lane">
-                <span class="race__tag mono">n8n</span>
-                <span class="race__track"><i class="race__fill race__fill--auto"></i></span>
-                <b class="race__time mono" data-lane="auto">0.0h</b>
-              </div>
-              <button class="race__run mono" type="button">
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                Run comparison
-              </button>
-            </div>
-            <p class="case__stack mono">ERPNext <span class="sep" aria-hidden="true"></span> n8n <span class="sep" aria-hidden="true"></span> Python <span class="sep" aria-hidden="true"></span> Server scripts <span class="sep" aria-hidden="true"></span> UAT</p>
-          </div>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <h3 class="subhead mono">Also built</h3>
-  <div class="work">
-    <article class="card card--work tilt" tabindex="0">
-      <span class="work__no mono">06</span>
-      <h3>Pizza-ordering interface</h3>
-      <p>Designed and coded an interface with real-time visual configuration and dynamic order summaries, integrated across POS, kiosk and online ordering with product and engineering.</p>
-      <p class="work__impact"><span class="mono">Impact</span> Pizza clients grew from <b>3 to 12</b> after launch</p>
-      <p class="work__stack mono">Interface design <span class="sep" aria-hidden="true"></span> POS integration <span class="sep" aria-hidden="true"></span> Product collaboration</p>
-      <span class="work__org mono">AIO App</span>
-    </article>
-
-    <article class="card card--work tilt" tabindex="0">
-      <span class="work__no mono">07</span>
-      <h3>Catering Module requirements</h3>
-      <p>Researching how U.S. restaurants handle catering, documenting the features the product needs, and defining the module's structure in working sessions with product managers.</p>
-      <p class="work__impact"><span class="mono">Status</span> In progress: <b>leading requirements</b></p>
-      <p class="work__stack mono">Market research <span class="sep" aria-hidden="true"></span> Requirements documentation <span class="sep" aria-hidden="true"></span> Product</p>
-      <span class="work__org mono">AIO App</span>
-    </article>
-
-    <article class="card card--work tilt" tabindex="0">
-      <span class="work__no mono">08</span>
-      <h3>Demo-pipeline dashboard</h3>
-      <p>A web-based dashboard, deployed on company servers, that gives sales and leadership a real-time view of every prospect's demo status.</p>
-      <p class="work__impact"><span class="mono">Scale</span> <b>72</b> prospect demo accounts tracked</p>
-      <p class="work__stack mono">Claude Code <span class="sep" aria-hidden="true"></span> GitHub <span class="sep" aria-hidden="true"></span> Dashboards</p>
-      <span class="work__org mono">AIO App</span>
-    </article>
-
-    <article class="card card--work tilt" tabindex="0">
-      <span class="work__no mono">09</span>
-      <h3>Forecasting for dealership reporting</h3>
-      <p>Added monthly and quarterly claims and marketing-fund forecasts by dealership, requested by the dealerships themselves, plus a vendor view that flags who hasn't submitted claims yet.</p>
-      <p class="work__impact"><span class="mono">Scale</span> Reports for <b>350</b> U.S. dealerships, 8–10 a day</p>
-      <p class="work__stack mono">Advanced Excel <span class="sep" aria-hidden="true"></span> XLOOKUP <span class="sep" aria-hidden="true"></span> Moving averages</p>
-      <span class="work__org mono">Coopable</span>
-    </article>
-
-    <article class="card card--work tilt" data-role-id="capstone" tabindex="0">
-      <span class="work__no mono">10</span>
-      <h3>Fibabanka server capacity study</h3>
-      <p>Final-year capstone with a six-member team: evaluated server capacity and data-transfer performance, comparing an exact Excel Solver model against a simple heuristic and a genetic algorithm, plus Arena and Python simulation.</p>
-      <p class="work__impact"><span class="mono">Impact</span> Genetic algorithm lifted capacity utilisation to <b>83%</b> where the simple heuristic reached 76%</p>
-      <p class="work__stack mono">Arena Simulation <span class="sep" aria-hidden="true"></span> Excel Solver <span class="sep" aria-hidden="true"></span> Genetic algorithms <span class="sep" aria-hidden="true"></span> Java <span class="sep" aria-hidden="true"></span> Python</p>
-      <a class="work__link" data-capstone href="fibabanka-capstone.pdf" target="_blank" rel="noopener">
-        Read the report
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M7 17 17 7M9 7h8v8"/>
-        </svg>
-      </a>
-      <span class="work__org mono">Özyeğin University <span class="sep" aria-hidden="true"></span> Oct 2023 – May 2024</span>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="skills" data-rail="Skills">
-  <div class="section__head">
-    <span class="tag mono">Skills &amp; tools</span>
-    <h2 class="h2">What I bring,<br>and what I use.</h2>
-  </div>
-
-  <div class="subsec" id="systems">
-    <h3 class="subsec__title">Capabilities, layer by layer</h3>
-    <p class="subsec__note">From core strengths to measurable results. Select any skill to see the role where I used it.</p>
-  </div>
-  <div class="stack">
-    <div class="stack__scene" id="stackScene" aria-hidden="true">
-      <div class="plate" data-layer="impact"><span class="plate__tag mono">Impact</span></div>
-      <div class="plate" data-layer="execution"><span class="plate__tag mono">Execution</span></div>
-      <div class="plate" data-layer="tools"><span class="plate__tag mono">Tools &amp; systems</span></div>
-      <div class="plate" data-layer="operational"><span class="plate__tag mono">Operational</span></div>
-      <div class="plate plate--base" data-layer="core"><span class="plate__tag mono">Core</span></div>
-    </div>
-
-    <ol class="stack__legend" id="stackLegend">
-      <li class="layer is-open" data-layer="core">
-        <button class="layer__head" type="button" aria-expanded="true">
-          <span class="layer__no mono">01</span>
-          <b>Core capabilities</b>
-          <span class="layer__count mono">5</span>
-          <span class="layer__chev" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </span>
-        </button>
-        <div class="layer__panel">
-          <div class="layer__inner">
-            <p class="layer__desc">How I approach a system before I touch it.</p>
-            <ul class="chips chips--evidence">
-              <li>Problem solving</li>
-              <li>Ownership</li>
-              <li>Analytical thinking</li>
-              <li>Attention to detail</li>
-              <li>Cross-functional communication</li>
-            </ul>
-            <button class="layer__next mono" type="button" data-next="operational">Next: Operational capabilities<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg></button>
-          </div>
-        </div>
-      </li>
-      <li class="layer" data-layer="operational">
-        <button class="layer__head" type="button" aria-expanded="false">
-          <span class="layer__no mono">02</span>
-          <b>Operational capabilities</b>
-          <span class="layer__count mono">11</span>
-          <span class="layer__chev" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </span>
-        </button>
-        <div class="layer__panel">
-          <div class="layer__inner">
-            <p class="layer__desc">The repeatable work that keeps delivery predictable.</p>
-            <ul class="chips chips--evidence">
-              <li><button type="button" data-roles="aio">Implementation &amp; go-live</button></li>
-              <li><button type="button" data-roles="aio,onescreen,skilledforce">Process improvement</button></li>
-              <li><button type="button" data-roles="aio,onescreen">Requirements gathering</button></li>
-              <li><button type="button" data-roles="aio,onescreen">QA &amp; user acceptance testing</button></li>
-              <li><button type="button" data-roles="aio,skilledforce">Team leadership</button></li>
-              <li><button type="button" data-roles="coopable,onescreen">SOP &amp; documentation</button></li>
-              <li><button type="button" data-roles="aio,skilledforce">Troubleshooting &amp; escalations</button></li>
-              <li><button type="button" data-roles="skilledforce">KPI reporting</button></li>
-              <li><button type="button" data-roles="skilledforce,capstone">Capacity planning</button></li>
-              <li><button type="button" data-roles="coopable">Reconciliation</button></li>
-              <li><button type="button" data-roles="coopable">Forecasting</button></li>
-            </ul>
-            <button class="layer__next mono" type="button" data-next="tools">Next: Tools &amp; systems<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg></button>
-          </div>
-        </div>
-      </li>
-      <li class="layer" data-layer="tools">
-        <button class="layer__head" type="button" aria-expanded="false">
-          <span class="layer__no mono">03</span>
-          <b>Tools &amp; systems</b>
-          <span class="layer__count mono">17</span>
-          <span class="layer__chev" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </span>
-        </button>
-        <div class="layer__panel">
-          <div class="layer__inner">
-            <p class="layer__desc">Every one of these is on the resume, in a real role.</p>
-            <ul class="chips chips--evidence">
-              <li><button type="button" data-roles="aio">Point-of-sale systems</button></li>
-              <li><button type="button" data-roles="aio">KitchenHub</button></li>
-              <li><button type="button" data-roles="aio">DoorDash <span class="sep" aria-hidden="true"></span> Uber Eats <span class="sep" aria-hidden="true"></span> Grubhub</button></li>
-              <li><button type="button" data-roles="aio">Jira (advanced)</button></li>
-              <li><button type="button" data-roles="aio">Claude Code (advanced)</button></li>
-              <li><button type="button" data-roles="aio">GitHub</button></li>
-              <li><button type="button" data-roles="coopable,skilledforce,capstone">Advanced Excel</button></li>
-              <li><button type="button" data-roles="onescreen">ERPNext</button></li>
-              <li><button type="button" data-roles="onescreen">n8n</button></li>
-              <li><button type="button" data-roles="onescreen,phoenix,capstone">Python</button></li>
-              <li><button type="button" data-roles="onescreen">Shopify</button></li>
-              <li><button type="button" data-roles="skilledforce">GoHighLevel</button></li>
-              <li><button type="button" data-roles="skilledforce">Hubstaff</button></li>
-              <li><button type="button" data-roles="capstone">Arena Simulation</button></li>
-              <li><button type="button" data-roles="capstone">Excel Solver</button></li>
-              <li>Asana</li>
-              <li>Google Sheets</li>
-            </ul>
-            <button class="layer__next mono" type="button" data-next="execution">Next: Execution<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg></button>
-          </div>
-        </div>
-      </li>
-      <li class="layer" data-layer="execution">
-        <button class="layer__head" type="button" aria-expanded="false">
-          <span class="layer__no mono">04</span>
-          <b>Execution</b>
-          <span class="layer__count mono">10</span>
-          <span class="layer__chev" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </span>
-        </button>
-        <div class="layer__panel">
-          <div class="layer__inner">
-            <p class="layer__desc">What I actually do to get a system live and used.</p>
-            <ul class="chips chips--evidence">
-              <li><button type="button" data-roles="aio">Restaurant go-lives</button></li>
-              <li><button type="button" data-roles="aio">Third-party delivery integration</button></li>
-              <li><button type="button" data-roles="aio">POS integration</button></li>
-              <li><button type="button" data-roles="aio">Dashboard development</button></li>
-              <li><button type="button" data-roles="onescreen">System rollout</button></li>
-              <li><button type="button" data-roles="onescreen">Data migration</button></li>
-              <li><button type="button" data-roles="onescreen">Server-script configuration</button></li>
-              <li><button type="button" data-roles="aio,onescreen">User training</button></li>
-              <li><button type="button" data-roles="onescreen">Vendor coordination</button></li>
-              <li><button type="button" data-roles="coopable">Daily financial reporting</button></li>
-            </ul>
-            <button class="layer__next mono" type="button" data-next="impact">Next: Impact<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></svg></button>
-          </div>
-        </div>
-      </li>
-      <li class="layer" data-layer="impact">
-        <button class="layer__head" type="button" aria-expanded="false">
-          <span class="layer__no mono">05</span>
-          <b>Impact</b>
-          <span class="layer__count mono">10</span>
-          <span class="layer__chev" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </span>
-        </button>
-        <div class="layer__panel">
-          <div class="layer__inner">
-            <p class="layer__desc">Outcomes the work produced. Click any one to see the role behind it.</p>
-            <ul class="chips chips--evidence chips--impact">
-              <li><button type="button" data-roles="aio">12 go-lives, zero churn</button></li>
-              <li><button type="button" data-roles="aio">Payroll on time 50–60% → 95%</button></li>
-              <li><button type="button" data-roles="aio">Menu setup 6–7h → 2–4h</button></li>
-              <li><button type="button" data-roles="aio">35% fewer open tickets</button></li>
-              <li><button type="button" data-roles="aio">Pizza clients 3 → 12</button></li>
-              <li><button type="button" data-roles="onescreen">Approvals 5h → 1–3h</button></li>
-              <li><button type="button" data-roles="onescreen">95% on-time vendor delivery</button></li>
-              <li><button type="button" data-roles="skilledforce">32% more tasks completed weekly</button></li>
-              <li><button type="button" data-roles="skilledforce">15% lower department costs</button></li>
-              <li><button type="button" data-roles="coopable">On schedule through 38% client growth</button></li>
-            </ul>
-          </div>
-        </div>
-      </li>
-    </ol>
-  </div>
-
-  <div class="subsec">
-    <h3 class="subsec__title">Tools I use</h3>
-    <p class="subsec__note">Grouped by what I use them for. Levels are shown only where I would be comfortable being tested.</p>
-  </div>
-  <div class="tools">
-    <div class="sphere" id="sphere" role="img" aria-label="Rotating cloud of tools and skills, listed in full alongside">
-      <div class="sphere__stage" id="sphereStage"></div>
-      <span class="sphere__hint mono">drag to rotate</span>
-    </div>
-    <div class="toolsets">
-      <article class="toolset">
-        <header><span class="toolset__no">01</span><h4>Restaurant platforms</h4></header>
-        <p class="toolset__desc">The systems every go-live runs through.</p>
-        <ul class="toolset__list"><li><span class="tool__name">POS systems and kiosks</span><span class="tool__where">AIO App</span></li><li><span class="tool__name">Online ordering</span><span class="tool__where">AIO App</span></li><li><span class="tool__name">KitchenHub</span><span class="tool__where">AIO App</span></li><li><span class="tool__name">DoorDash, Uber Eats, Grubhub</span><span class="tool__where">AIO App</span></li></ul>
-      </article>
-      <article class="toolset">
-        <header><span class="toolset__no">02</span><h4>Data and reporting</h4></header>
-        <p class="toolset__desc">Reports, forecasts and dashboards people rely on.</p>
-        <ul class="toolset__list"><li><span class="tool__name">Excel</span><i class="lvl lvl--adv">Advanced</i><span class="tool__where">Coopable, SkilledForce</span></li><li><span class="tool__name">XLOOKUP, SUMIF, PivotTables</span><span class="tool__where">Coopable</span></li><li><span class="tool__name">Google Sheets</span><span class="tool__where">Reporting</span></li><li><span class="tool__name">Web dashboards</span><span class="tool__where">AIO App</span></li></ul>
-      </article>
-      <article class="toolset">
-        <header><span class="toolset__no">03</span><h4>Automation and code</h4></header>
-        <p class="toolset__desc">Removing manual steps for good.</p>
-        <ul class="toolset__list"><li><span class="tool__name">Claude Code</span><i class="lvl lvl--adv">Advanced</i><span class="tool__where">AIO App</span></li><li><span class="tool__name">Python</span><i class="lvl lvl--mid">Intermediate</i><span class="tool__where">OneScreen, Phoenix Practice</span></li><li><span class="tool__name">GitHub</span><i class="lvl lvl--mid">Intermediate</i><span class="tool__where">Version control</span></li><li><span class="tool__name">n8n</span><span class="tool__where">OneScreen</span></li></ul>
-      </article>
-      <article class="toolset">
-        <header><span class="toolset__no">04</span><h4>Business systems</h4></header>
-        <p class="toolset__desc">Where the work is tracked and run.</p>
-        <ul class="toolset__list"><li><span class="tool__name">Jira</span><i class="lvl lvl--adv">Advanced</i><span class="tool__where">AIO App</span></li><li><span class="tool__name">ERPNext</span><i class="lvl lvl--mid">Intermediate</i><span class="tool__where">OneScreen</span></li><li><span class="tool__name">Shopify</span><span class="tool__where">OneScreen</span></li><li><span class="tool__name">GoHighLevel, Hubstaff</span><span class="tool__where">SkilledForce</span></li><li><span class="tool__name">Asana</span><span class="tool__where">Project tracking</span></li></ul>
-      </article>
-      <p class="toolsets__extra"><b>Also:</b> Arena Simulation, Excel Solver and genetic algorithms (university capstone), forecasting with moving averages, process mapping, UAT and data migration.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="education" data-rail="Education">
-  <div class="section__head">
-    <span class="tag mono">Education</span>
-    <h2 class="h2">Education &amp; credentials</h2>
-  </div>
-
-  <div class="edu">
-    <article class="edu__main card">
-      <p class="edu__dates mono">Feb 2020 to Jun 2024 <span class="sep" aria-hidden="true"></span> Istanbul, Türkiye</p>
-      <h3>Bachelor of Science, Industrial Engineering</h3>
-      <p class="edu__school">Özyeğin University</p>
-      <ul class="edu__list">
-        <li>Awarded a <b>40% merit scholarship</b>; degree taught entirely in English.</li>
-        <li>Final-year capstone delivered for <b>Fibabanka</b> as a university-approved client project, evaluating server capacity and data-transfer performance.</li>
-      </ul>
-      <a class="btn btn--sm magnetic" data-capstone href="fibabanka-capstone.pdf" target="_blank" rel="noopener">
-        <span>Read the capstone report</span>
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M7 17 17 7M9 7h8v8"/>
-        </svg>
-      </a>
-    </article>
-
-    <div class="edu__certs">
-      <h3 class="facts__title mono">Specialisations &amp; tests</h3>
-      <ul class="certs">
-        <li><b>Specialisation: Finance</b><span>Recorded on transcript</span></li>
-        <li><b>Specialisation: Manufacturing &amp; Service Operations Management</b><span>Recorded on transcript</span></li>
-        <li><b>Specialisation: Transportation &amp; Logistics</b><span>Recorded on transcript</span></li>
-        <li><b>IELTS Academic, Band 7.5</b><span>British Council</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="fit" data-rail="For recruiters">
-  <div class="section__head">
-    <span class="tag mono">For recruiters</span>
-    <h2 class="h2">Hiring for something specific?<br>Pick the role.</h2>
-    <p class="section__note">Choose the role you are hiring for to see my three most relevant results, with a short summary you can copy.</p>
-  </div>
-
-  <div class="fit reveal">
-    <div class="fit__roles" role="tablist" aria-label="Role you are hiring for" id="fitRoles">
-      <button type="button" role="tab" aria-selected="true" data-fit="ops">Operations Analyst</button>
-      <button type="button" role="tab" aria-selected="false" data-fit="impl">Implementation Specialist</button>
-      <button type="button" role="tab" aria-selected="false" data-fit="ba">Business / Systems Analyst</button>
-      <button type="button" role="tab" aria-selected="false" data-fit="menu">Product &amp; Menu Operations</button>
-      <button type="button" role="tab" aria-selected="false" data-fit="pi">Process Improvement</button>
-      <button type="button" role="tab" aria-selected="false" data-fit="sc">Supply Chain Analyst</button>
-    </div>
-
-    <article class="fit__card card" id="fitCard" role="tabpanel" aria-live="polite">
-      <header class="fit__head">
-        <span class="mono fit__kicker">Best evidence for</span>
-        <h3 id="fitTitle">Operations Analyst</h3>
-      </header>
-      <ol class="fit__proof" id="fitProof">
-        <li><b>50–60% → 95%</b><span>On-time payroll across 19 restaurants, via a web-based dashboard with automated alerts.</span></li>
-        <li><b>320 → 208</b><span>Open support tickets after a Jira dashboard segmented the backlog by priority, module and assignee.</span></li>
-        <li><b>+32%</b><span>Tasks completed per week after introducing workload allocation and KPI tracking for a 10-person team.</span></li>
-      </ol>
-      <p class="fit__tools mono" id="fitTools">Excel (Advanced) <span class="sep" aria-hidden="true"></span> Jira (Advanced) <span class="sep" aria-hidden="true"></span> Dashboards <span class="sep" aria-hidden="true"></span> KPI reporting</p>
-      <blockquote class="fit__pitch" id="fitPitch">Faizan Tariq is a Senior Operations Associate in U.S. restaurant tech who builds the tracking that keeps operations on time: on-time payroll from 50–60% to 95%, open tickets down 35%, and 32% more tasks completed per week in a team he managed.</blockquote>
-      <div class="fit__actions">
-        <button type="button" class="btn btn--sm btn--primary magnetic" id="fitCopy"><span>Copy summary</span></button>
-        <button type="button" class="btn btn--sm magnetic" id="fitShow"><span>Show it in the timeline</span></button>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="section section--contact" id="contact" data-rail="Contact">
-  <div class="contact">
-    <span class="tag mono">Contact</span>
-    <h2 class="contact__title">Got a system that<br>isn't holding up?</h2>
-    <p class="contact__lede">
-      Open to operations, implementation, process improvement, supply chain and business operations
-      roles. I work with distributed teams across time zones and I'm happy to walk through any of the work above in detail.
-    </p>
-
-    <div class="contact__mailrow">
-      <a class="contact__mail" href="mailto:ftariq377@gmail.com">ftariq377@gmail.com</a>
-      <button class="copy" id="copyMail" data-copy="ftariq377@gmail.com" aria-label="Copy email address">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>
-        </svg>
-        <span class="copy__label mono">Copy</span>
-      </button>
-      <a class="btn btn--sm magnetic" href="https://www.linkedin.com/in/faizan-tariq-59b028254" target="_blank" rel="noopener">
-        <span>Connect on LinkedIn</span>
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M7 17 17 7M9 7h8v8"/>
-        </svg>
-      </a>
-    </div>
-
-    <ul class="contact__links">
-      <li>
-        <a class="magnetic" href="https://www.linkedin.com/in/faizan-tariq-59b028254" target="_blank" rel="noopener">
-          <span class="mono">LinkedIn</span><b>in/faizan-tariq</b>
-        </a>
-      </li>
-      <li>
-        <a class="magnetic" href="tel:+923335566750">
-          <span class="mono">Phone</span><b>+92 333 5566750</b>
-        </a>
-      </li>
-      <li>
-        <a class="magnetic" href="#cv" data-cv role="button" aria-haspopup="dialog">
-          <span class="mono">CV</span><b>View online</b>
-        </a>
-      </li>
-      <li>
-        <a class="magnetic" href="Faizan-Tariq-CV.pdf" download>
-          <span class="mono">CV</span><b>Download (PDF, 2 pages)</b>
-        </a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-
+  </section>
 </main>
 
-<footer class="foot">
-  <span class="mono">© <span id="year">2026</span> Faizan Tariq</span>
-  <span class="mono">Islamabad, Pakistan</span>
-  <a class="mono" href="#top">Back to top</a>
-</footer>
-
-<div class="tour" id="tour" hidden>
-  <div class="tour__spot" id="tourSpot" aria-hidden="true"></div>
-  <div class="tour__card" role="dialog" aria-modal="false" aria-labelledby="tourText">
-    <span class="tour__step mono" id="tourStep">1 / 6</span>
-    <p class="tour__text" id="tourText"></p>
-    <span class="tour__bar" aria-hidden="true"><i id="tourProg"></i></span>
-    <div class="tour__ctrl">
-      <button type="button" class="mono" id="tourPrev">Back</button>
-      <button type="button" class="mono" id="tourPause">Pause</button>
-      <button type="button" class="mono" id="tourNext">Next</button>
-      <button type="button" class="mono tour__close" id="tourClose" aria-label="Exit tour">Exit</button>
-    </div>
+<dialog id="cv" aria-labelledby="cv-title">
+  <div class="cv-bar">
+    <h2 id="cv-title">CV</h2>
+    <a class="btn small" href="Faizan-Tariq-CV.pdf" download>Download PDF</a>
+    <button class="btn quiet small" type="button" id="cv-close">Close</button>
   </div>
-</div>
-
-<div class="palette" id="palette" hidden>
-  <div class="palette__scrim" data-close></div>
-  <div class="palette__box" role="dialog" aria-modal="true" aria-label="Quick navigation">
-    <div class="palette__field">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-      </svg>
-      <input type="text" id="paletteInput" placeholder="Jump to a section, or type to search…"
-             autocomplete="off" spellcheck="false" aria-label="Search sections and actions">
-      <kbd class="mono">ESC</kbd>
-    </div>
-    <ul class="palette__list" id="paletteList" role="listbox" aria-label="Results"></ul>
-    <div class="palette__foot mono"><span>↑↓ navigate</span><span>↵ open</span></div>
+  <div class="cv-pages" tabindex="0" role="region" aria-label="CV pages">
+    <img data-src="cv-page-1.jpg" width="1240" height="1754" alt="Page 1 of the CV. The PDF has the same content as selectable text.">
+    <img data-src="cv-page-2.jpg" width="1240" height="1754" alt="Page 2 of the CV.">
   </div>
-</div>
-
-
-<div class="sheet" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
-  <div class="sheet__box">
-    <header class="sheet__head">
-      <div><p class="sheet__kicker mono">At a glance</p><h2 id="qvTitle">Faizan Tariq</h2></div>
-      <button class="btn btn--sm" type="button" data-close>Close</button>
-    </header>
-    <div class="qv">
-      <section>
-        <p class="qv__role">Senior Operations Associate in restaurant technology</p>
-        <p class="qv__now"><span class="dot" aria-hidden="true"></span>AIO App <span class="sep" aria-hidden="true"></span> Islamabad, Pakistan, on U.S. time zones</p>
-        <p class="qv__lede">I take restaurants live across menu, payroll, POS, kiosks and delivery platforms, and build the dashboards and automations that keep operations on time. Industrial Engineering graduate.</p>
-        <div class="qv__actions">
-          <button class="btn btn--sm btn--primary" type="button" data-cv>View CV</button>
-          <a class="btn btn--sm" href="Faizan-Tariq-CV.pdf" download>Download CV</a>
-          <button class="btn btn--sm" type="button" data-copy="ftariq377@gmail.com">Copy email</button>
-        </div>
-        <ul class="qv__contact">
-          <li><span>Email</span><a href="mailto:ftariq377@gmail.com">ftariq377@gmail.com</a></li>
-          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/faizan-tariq-59b028254" target="_blank" rel="noopener">faizan-tariq-59b028254</a></li>
-          <li><span>Phone</span><a href="tel:+923335566750">+92 333 5566750</a></li>
-          <li><span>Languages</span><b>English (IELTS 7.5), Urdu, Turkish</b></li>
-        </ul>
-      </section>
-      <section>
-        <div class="qv__nums">
-          <div><b>12</b><span>restaurants taken live, zero churn</span></div>
-          <div><b>50–60% to 95%</b><span>on-time payroll across 19 restaurants</span></div>
-          <div><b>6–7h to 2–4h</b><span>average menu setup time</span></div>
-          <div><b>35%</b><span>fewer open support tickets (320 to 208)</span></div>
-        </div>
-        <h3 class="qv__h mono">Experience</h3>
-        <ol class="qv__tl">
-          <li><b>Senior Operations Associate</b><span>AIO App <span class="sep" aria-hidden="true"></span> Aug 2026 to present</span></li>
-          <li><b>Operations Associate</b><span>AIO App <span class="sep" aria-hidden="true"></span> Oct 2025 to Aug 2026</span></li>
-          <li><b>Financial Reporting &amp; Billing Operations Associate</b><span>Coopable, part-time contract <span class="sep" aria-hidden="true"></span> Nov 2025 to Aug 2026</span></li>
-          <li><b>Supply Chain Analyst</b><span>OneScreen <span class="sep" aria-hidden="true"></span> Aug 2025 to Oct 2025</span></li>
-          <li><b>Operations Lead</b><span>SkilledForce <span class="sep" aria-hidden="true"></span> Dec 2024 to Aug 2025</span></li>
-          <li><b>BSc Industrial Engineering</b><span>Özyeğin University, 40% merit scholarship <span class="sep" aria-hidden="true"></span> 2020 to 2024</span></li>
-        </ol>
-        <h3 class="qv__h mono">Core tools</h3>
-        <p class="qv__line">Excel, Jira and Claude Code (advanced) <span class="sep" aria-hidden="true"></span> Python, ERPNext and GitHub (intermediate) <span class="sep" aria-hidden="true"></span> n8n, Shopify, POS and KitchenHub</p>
-      </section>
-    </div>
-  </div>
-</div>
-
-<div class="sheet sheet--cv" id="cvm" role="dialog" aria-modal="true" aria-labelledby="cvTitle" hidden>
-  <div class="sheet__box">
-    <header class="sheet__head">
-      <div><p class="sheet__kicker mono">Curriculum vitae</p><h2 id="cvTitle">Faizan Tariq</h2></div>
-      <div class="sheet__actions"><a class="btn btn--sm btn--primary" href="Faizan-Tariq-CV.pdf" download>Download CV</a><button class="btn btn--sm" type="button" data-close>Close</button></div>
-    </header>
-    <div class="cvpages">
-      <img src="cv-page-1.jpg" alt="CV page 1 of 2" width="1241" height="1754" loading="lazy">
-      <img src="cv-page-2.jpg" alt="CV page 2 of 2" width="1241" height="1754" loading="lazy">
-    </div>
-  </div>
-</div>
-
-<span class="toast mono" id="toast" role="status" aria-live="polite"></span>
-
-<script src="script.js" defer></script>
+</dialog>
+<p id="say" class="say" role="status"></p>
+<noscript><style>canvas,.switch,.scrub,.key,[data-cv],#hire,#copy{display:none!important}</style></noscript>
 </body>
 </html>

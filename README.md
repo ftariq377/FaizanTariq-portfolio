@@ -1,34 +1,20 @@
-# Faizan Tariq portfolio website
+# Faizan Tariq portfolio: The Floor
 
-Plain HTML, CSS and JavaScript. No build step. Hosted from GitHub on Cloudflare.
+A scale model of an operations floor. One ticket travels the line, and each station is a problem that was solved.
+Every object is a real number: 320 and 208 tickets, 19 payroll clocks, 20 lamps at 5% each, and 42 restaurants.
 
-## Files (18): keep them all at the top level of the repository
+Plain HTML, CSS and JavaScript, hosted from GitHub on Cloudflare. Nothing to build when you change text.
 
-index.html, styles.css, script.js, site.webmanifest, robots.txt, sitemap.xml,
-favicon.svg, apple-touch-icon.png, icon-192.png, icon-512.png, og-image.png,
-faizan.png, faizan.webp, Faizan-Tariq-CV.pdf, cv-page-1.jpg, cv-page-2.jpg,
-fibabanka-capstone.pdf, README.md
+| To change | Edit |
+|---|---|
+| Words and numbers on the page | `index.html` |
+| The "Hire me for" answers and overview labels | `main.js` |
+| Colours and layout | `styles.css` |
+| The 3D model | `src/floor.js`, then run `build.sh` to make `floor.js` |
+| The CV | Replace `Faizan-Tariq-CV.pdf`, `cv-page-1.jpg` and `cv-page-2.jpg` together |
 
-`fibabanka-capstone.pdf` is the IE 402 final report with the team's student ID numbers removed
-from the cover. Keep that exact file name: every "Read the report" link points to it.
+If a number changes, change it in `index.html`, `main.js` and `src/floor.js`, so the page and the model still agree.
 
-## Updating the live site
+`.assetsignore` keeps the README, source and git files off the public site. `_headers` sets security and caching.
 
-1. In the GitHub repository, click **Add file > Upload files**.
-2. Drag in all the files from this folder (not the folder itself) and click **Commit changes**.
-   Files with the same name are replaced.
-3. Delete `Faizan-Tariq-Resume.pdf` from the repository. The site now uses one master CV.
-4. Wait for Cloudflare to redeploy, then press Ctrl + Shift + R on the site.
-
-## Built-in features
-
-- Quick view: role, key numbers, experience and contact on one screen.
-- View CV: an in-page preview of the master CV, with a Download button.
-- Light and dark themes: the round button in the menu bar; the choice is remembered.
-- Skills globe, go-live pipeline, guided tour, before/after comparisons, role fit finder,
-  promotion path and the Ctrl/Cmd + K quick menu.
-
-## Changing the CV
-
-Replace `Faizan-Tariq-CV.pdf` with a file of the same name, and replace `cv-page-1.jpg`
-and `cv-page-2.jpg` with images of its two pages so the preview matches.
+Uses [Three.js](https://threejs.org) 0.188.0 (MIT, licence in `src/`) and the Barlow typeface (SIL Open Font License, in `fonts/`), both served from this site.

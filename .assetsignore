@@ -1,0 +1,10 @@
+.git
+.gitignore
+.nojekyll
+.assetsignore
+.claude
+README.md
+build.sh
+src
+wrangler.jsonc
+.wrangler

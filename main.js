@@ -1,0 +1,175 @@
+// Page behaviour. The 3D floor loads separately, and the page works without it.
+if (location.protocol === 'http:' && location.hostname.endsWith('.workers.dev')) location.protocol = 'https:';
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+let floor = null;
+
+/* Current section in the rail */
+const links = $$('.rail a');
+const targets = links.map((a) => $(a.hash));
+let current;
+function mark() {
+  const y = innerHeight * 0.5;
+  let now = null;
+  targets.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) now = links[i]; });
+  if (now === current) return;
+  current?.removeAttribute('aria-current'); now?.setAttribute('aria-current', 'true'); current = now;
+  const rail = $('.rail'), left = now ? now.offsetLeft - rail.offsetLeft - rail.clientWidth / 2 + now.offsetWidth / 2 : 0;
+  rail.scrollTo({ left, behavior: reduced ? 'auto' : 'smooth' });
+}
+
+/* Scroll position to a place on the floor. Each stop holds still while its ticket is read. */
+const stops = $$('[data-stop]');
+function where() {
+  const y = innerHeight / 2, tall = innerWidth <= 900;
+  const c = stops.map((s) => { const r = s.getBoundingClientRect(); return r.top + (tall && s.id === 'top' ? r.height - y : r.height * 0.5); });
+  if (y <= c[0]) return 0;
+  for (let i = 0; i < c.length - 1; i++) if (y < c[i + 1]) {
+    const u = Math.min(1, Math.max(0, ((y - c[i]) / (c[i + 1] - c[i]) - 0.28) / 0.44));
+    return i + u * u * (3 - 2 * u);
+  }
+  return c.length - 1;
+}
+
+/* Before and after. Each story plays once, on arrival. */
+const played = new Set();
+function set(name, value) {
+  $$(`[data-switch=${name}] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.value === String(value))));
+  floor?.set(name, value);
+}
+$$('[data-switch] button').forEach((b) => b.addEventListener('click', () => { const n = b.closest('[data-switch]').dataset.switch; played.add(n); set(n, +b.value); }));
+
+const scrub = $('#scrub'), launched = $('#launched');
+let run = 0;
+function launch(n) { scrub.value = n; launched.textContent = n; }
+scrub.addEventListener('input', () => { cancelAnimationFrame(run); played.add('launches'); launch(scrub.value); floor?.set('launches', +scrub.value); });
+
+function arrive(t) {
+  const name = floor.names[Math.round(t)];
+  if (reduced || Math.abs(t - Math.round(t)) > 0.12 || played.has(name) || name === 'overview' || name === 'contact') return;
+  played.add(name);
+  ['queue', 'payroll', 'hours'].forEach((n) => { if (n !== name && played.has(n)) set(n, 1); });
+  if (name === 'catering') return;
+  if (name === 'launches') {
+    floor.set('launches', 0, true);
+    const start = performance.now() + 400;
+    const step = (now) => { const n = Math.min(42, Math.max(0, Math.floor((now - start) / 1000 * 14))); launch(n); if (n < 42) run = requestAnimationFrame(step); };
+    setTimeout(() => floor.set('launches', 42), 400); run = requestAnimationFrame(step); return;
+  }
+  floor.set(name, 0, true); set(name, 0); setTimeout(() => { if ($(`[data-switch=${name}] button[aria-pressed=true]`).value === '0') set(name, 1); }, 1100);
+}
+
+/* Labels on the overview */
+const PINS = [['queue', 'Queue', '320 to 208 tickets'], ['payroll', 'Payroll', '95% on time'], ['hours', 'Hours', 'Menus in 2–4h'], ['catering', 'Catering', 'In progress'], ['launches', 'Launches', '42 open']];
+const pins = PINS.map(([id, label, note]) => {
+  const a = document.createElement('a'); a.href = '#' + id; a.textContent = label;
+  const s = document.createElement('small'); s.textContent = note; a.append(s); $('#pins').append(a); return a;
+});
+function placePins(t) {
+  const phone = innerWidth <= 900, show = t < 0.12 && (!phone || scrollY > innerHeight * 0.45), box = $('#pins');
+  box.style.visibility = show ? 'visible' : 'hidden';
+  if (!show) return;
+  const top = $('.hero').getBoundingClientRect().top;
+  pins.forEach((a, i) => {
+    const [x, y] = floor.pin(PINS[i][0]), w = a.offsetWidth;
+    a.style.transform = `translate(${Math.min(innerWidth - w - 8, Math.max(8, x - w / 2))}px,${y - top - a.offsetHeight}px)`;
+  });
+}
+
+/* Where the model sits on screen, clear of the text */
+function frame(name, W, H) {
+  if (W <= 900) return name === 'overview' ? { cx: 0.5, cy: 0.92, w: 0.96, h: 0.6 } : { cx: 0.5, cy: 0.3, w: 0.94, h: 0.3 };
+  const text = Math.min(W * 0.05, 80) + (name === 'overview' ? Math.min(430, W * 0.36) : 440), left = text / W, w = 1 - left;
+  return { cx: left + w / 2 + (name === 'overview' ? 0.025 : 0), cy: 0.54, w: w * (name === 'overview' ? 0.99 : 0.88), h: 0.74 };
+}
+
+// On phones the model starts below the introduction and rises as you scroll
+const slide = () => (innerWidth <= 900 ? Math.min(1, scrollY / (innerHeight * 0.75)) * 0.38 : 0);
+
+let ticking = false;
+function onScroll() {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => { ticking = false; mark(); if (floor) { floor.slide(slide()); floor.go(where()); } });
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => { floor?.resize(); onScroll(); });
+mark();
+
+async function start() {
+  if (navigator.connection?.saveData) { root.classList.add('flat-floor'); return; }
+  try {
+    await Promise.all([document.fonts.load('700 40px "Barlow Condensed"'), document.fonts.load('600 16px Barlow')]);
+    const { createFloor } = await import('./floor.js');
+    const canvas = $('#floor');
+    floor = createFloor({ canvas, reduced, frame });
+    floor.onframe = (t) => { placePins(t); arrive(t); };
+    floor.slide(slide());
+    floor.jump(where());
+    if (where() === 0) floor.open();
+    root.classList.add('live');
+    canvas.addEventListener('webglcontextlost', () => { floor = null; root.classList.remove('live'); root.classList.add('flat-floor'); $('#pins').hidden = true; });
+    if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', (e) => {
+      floor?.look(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+      if (e.target.id === 'top') e.target.style.cursor = floor?.hit(e.clientX, e.clientY) ? 'pointer' : '';
+    }, { passive: true });
+    $('#top').addEventListener('click', (e) => { const n = e.target.id === 'top' && floor?.hit(e.clientX, e.clientY); if (n) $('#' + n).scrollIntoView(); });
+  } catch (e) { console.warn('3D floor unavailable, showing the still version.', e); root.classList.add('flat-floor'); }
+}
+start();
+
+/* Links to a job open its details */
+function reveal(hash) { const d = hash.startsWith('#r-') && $(hash); if (d && 'open' in d) d.open = true; }
+addEventListener('hashchange', () => reveal(location.hash));
+document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="#r-"]'); if (a) reveal(a.hash); });
+reveal(location.hash);
+
+/* Hire me for */
+const FIT = [
+  ['Operations', [['50–60% → 95%', 'Payroll completed on time across 19 restaurants.', '#payroll'], ['320 → 208', 'Open tickets after a Jira dashboard set the order of work.', '#queue'], ['+32%', 'Tasks completed per week in a team of 10.', '#r-skilledforce']],
+    'Faizan Tariq is a Senior Operations Associate who leads an eight-member team and builds the tools that keep it on time: on-time payroll from 50–60% to 95%, open tickets down 35%, and 32% more tasks completed per week in a team he previously managed.'],
+  ['Implementation', [['42 open', 'Restaurants launched as a team since August 2026, with zero churn.', '#launches'], ['3–4 a week', 'Each taken live in two to three weeks.', '#launches'], ['ERPNext', 'Rollout for five users: migration, testing and training.', '#r-onescreen']],
+    'Faizan Tariq leads restaurant launches at AIO App: an eight-member team that takes 3–4 restaurants live per week, with 42 launched since August 2026 and zero churn. He also configured and supported an ERPNext rollout.'],
+  ['Automation', [['5h → 1–3h', 'Per approval cycle, with n8n and Python.', '#hours'], ['3 weeks', 'To build a payroll dashboard with automated alerts.', '#payroll'], ['3 → 12', 'Pizza clients after I designed and coded the ordering interface.', '#r-associate']],
+    'Faizan Tariq finds where time is lost and automates it: approvals from five hours to one to three with n8n and Python, and a payroll alert dashboard that helped raise on-time payroll from 50–60% to 95%.'],
+  ['Business analysis', [['Lead', 'Main point of contact for a new Catering Module.', '#catering'], ['6–7h → 2–4h', 'To build a menu, after my research and feature requests.', '#hours'], ['UAT', 'Plus data migration on a production ERPNext rollout.', '#r-onescreen']],
+    'Faizan Tariq turns operational problems into product requirements. He leads a new Catering Module, and wrote the feature requests that cut menu creation from 6–7 hours to 2–4.'],
+  ['Supply chain', [['95%', 'Of deliveries on time across five regional vendors.', '#r-onescreen'], ['ERPNext', 'Inventory, stock, shipping and tracking for five users.', '#r-onescreen'], ['350', 'Dealerships reported on daily, with monthly and quarterly forecasts.', '#r-coopable']],
+    'Faizan Tariq is an industrial engineer with supply chain systems experience: an ERPNext rollout across inventory, stock and shipping, and five regional vendors with 95% of deliveries on time.']
+];
+const picks = $('#picks'), fit = $('#fit');
+function choose(i) {
+  const [, proof, pitch] = FIT[i];
+  [...picks.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+  const list = document.createElement('ul'); list.className = 'proof';
+  proof.forEach(([big, text, href]) => {
+    const li = document.createElement('li'), b = document.createElement('b'), a = document.createElement('a');
+    b.textContent = big; a.textContent = text; a.href = href; li.append(b, a); list.append(li);
+  });
+  const p = document.createElement('p'); p.className = 'pitch'; p.textContent = pitch;
+  const c = document.createElement('button'); c.className = 'btn small'; c.type = 'button'; c.textContent = 'Copy summary';
+  c.addEventListener('click', () => copy(pitch, 'Summary copied'));
+  fit.replaceChildren(list, p, c);
+}
+FIT.forEach(([name], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.addEventListener('click', () => choose(i)); picks.append(b); });
+choose(0);
+
+/* Copy */
+let hush;
+async function copy(text, done) {
+  const say = $('#say');
+  try { await navigator.clipboard.writeText(text); say.textContent = done; } catch { say.textContent = 'Couldn’t copy. Select the text instead.'; }
+  say.classList.add('on'); clearTimeout(hush); hush = setTimeout(() => say.classList.remove('on'), 2200);
+}
+$('#copy').addEventListener('click', () => copy('ftariq377@gmail.com', 'Email copied'));
+
+/* CV */
+const cv = $('#cv');
+$$('[data-cv]').forEach((b) => b.addEventListener('click', () => {
+  $$('img[data-src]', cv).forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+  cv.showModal(); root.classList.add('lock');
+}));
+$('#cv-close').addEventListener('click', () => cv.close());
+cv.addEventListener('click', (e) => { if (e.target === cv) cv.close(); });
+cv.addEventListener('close', () => root.classList.remove('lock'));
