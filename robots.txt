@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://faizantariq.ftariq377.workers.dev/sitemap.xml
+Sitemap: https://ftariq377.github.io/FaizanTariq-portfolio/sitemap.xml
