@@ -61,7 +61,6 @@ a:hover{color:var(--heat)}
 img{display:block;max-width:100%;height:auto}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--heat);outline-offset:3px}
-.stop{scroll-margin-top:-25vh}
 .stop.end{scroll-margin-top:0}
 #history,#hire{scroll-margin-top:110px}
 .skip{position:fixed;left:12px;top:-60px;z-index:20;background:var(--ink);color:#fff;padding:10px 16px}
@@ -99,10 +98,14 @@ h1{font-size:clamp(68px,9.2vw,136px);line-height:.82;margin-left:-.04em}
 .pins a:hover{background:var(--ink);color:#fff}
 .pins small{display:block;font-size:14px;font-weight:400}
 
-.stop{min-height:150vh;display:flex;align-items:center;padding:110px clamp(20px,5vw,80px)}
-.stop.end{min-height:100vh}
+.stop{min-height:210vh;display:flex;align-items:flex-start;padding:110px clamp(20px,5vw,80px) 40px}
+.cue{font-weight:600}
+.flat-floor .cue{display:none}
+.flat-floor .stop{min-height:100vh}
+.stop.end{min-height:100vh;align-items:center}
 .ticket{position:relative;width:min(440px,100%);padding:20px 28px 40px;background:var(--paper);--z:9px;
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.stop:not(.end) .ticket{position:sticky;top:var(--seat,110px)}
 .stub{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;margin-bottom:18px;border-bottom:2px dashed var(--line);font-size:15px;color:var(--soft)}
 .stub span+span{color:var(--heat);font-weight:600;text-align:right}
 .ticket h2{font-size:clamp(42px,4.4vw,56px);margin-bottom:14px}
@@ -111,6 +114,9 @@ h1{font-size:clamp(68px,9.2vw,136px);line-height:.82;margin-left:-.04em}
 .result b{display:block;font:700 clamp(40px,4vw,50px)/1 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
 .result i{font-style:normal;font-family:Barlow,Arial,sans-serif;font-weight:400;font-size:.72em;color:var(--heat)}
 .result span{font-weight:600}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.result em{font-style:normal}
+.live .early .then,.live .result:not(.done) .won{visibility:hidden}
 .ticket .key{margin-top:12px;font-size:15px;color:var(--soft)}
 .switch{display:flex;border:2px solid var(--ink)}
 .switch button{flex:1;min-height:44px;border:0;background:transparent;font-weight:600;cursor:pointer}
@@ -173,6 +179,7 @@ dialog::backdrop{background:rgb(20 30 34/.72)}
 .lock{overflow:hidden}
 
 @media (max-width:1120px){
+  .pins small{display:none}
   :root{--top:104px}
   .top{flex-wrap:wrap;gap:0 16px;align-content:flex-start}
   .name{line-height:58px}.top .btn{margin-top:9px}
@@ -193,7 +200,8 @@ dialog::backdrop{background:rgb(20 30 34/.72)}
   .where{margin-top:14px}
   .hero{min-height:175svh}
   .pins small{display:none}.pins a{padding:3px 8px}
-  .stop{min-height:0;padding:54vh 12px 32vh;scroll-margin-top:0}
+  .stop{min-height:0;padding:70vh 12px 32vh}
+  .stop:not(.end) .ticket{position:relative;top:0}
   .stop.end{min-height:0;padding:56vh 12px 6vh}
   .stop .ticket{display:flex;flex-direction:column;width:min(100%,620px);margin:0 auto;padding:14px 20px 34px}
   .stub,.ticket h2{order:-3}.stop .result{order:-2;margin:0 0 12px}.switch,.steps,.scrub{order:-1}.steps{margin:0 0 4px}

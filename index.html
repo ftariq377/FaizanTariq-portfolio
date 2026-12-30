@@ -52,7 +52,7 @@
     <div class="intro">
       <h1>Faizan Tariq</h1>
       <p class="role">Senior Operations Associate, AIO App</p>
-      <p class="lead">I lead an eight-member team that has launched 42 restaurants since August 2026, with zero churn. This floor is a model of that work and the problems before it. Every block, clock and shopfront is a real number.</p>
+      <p class="lead">I lead an eight-member team that has launched 42 restaurants since August 2026, with zero churn. This floor is a model of that work and the problems before it. Every block, clock and shopfront is a real number. <span class="cue">It opens on “before”. Scroll to see “after”.</span></p>
       <div class="actions">
         <a class="btn" href="#queue">Walk the floor</a>
         <button class="btn quiet" type="button" data-cv>View CV</button>
@@ -68,7 +68,7 @@
       <h2>Sort the queue</h2>
       <p>Hardware, software and other issues sat in one unstructured backlog. Nobody could see what was fixed, what was waiting or what was urgent.</p>
       <p>I built a Jira dashboard in two to three weeks that showed status and priority. I presented it to the Head of Operations, product managers, and the AI and engineering teams, and we agreed what to fix first.</p>
-      <p class="result"><b>320 <i aria-label="to">→</i> 208</b><span>open tickets, down 35%</span></p>
+      <p class="result"><b class="tally" data-count="320,208"><span class="said">320 to 208</span><span aria-hidden="true">320 <span class="then"><i>→</i> <span class="now">208</span></span></span></b><span>open tickets<em class="won">, down 35%</em></span></p>
       <div class="switch" role="group" aria-label="Show the ticket queue before or after" data-switch="queue">
         <button type="button" value="0" aria-pressed="false">Before</button>
         <button type="button" value="1" aria-pressed="true">After</button>
@@ -83,7 +83,7 @@
       <h2>Make payday</h2>
       <p>Payroll for 19 U.S. client restaurants kept missing its deadlines. Timecards and tip data were missing, setups were incomplete, and labour laws and time zones differed from one restaurant to the next.</p>
       <p>I built a web dashboard in about three weeks that sends automated alerts for pay cycles, paydays and approval deadlines. Improvement showed after about two months.</p>
-      <p class="result"><b>50–60% <i aria-label="to">→</i> 95%</b><span>of payroll completed on time</span></p>
+      <p class="result"><b class="tally" data-count="60,95|%"><span class="said">50–60% to 95%</span><span aria-hidden="true">50–60% <span class="then"><i>→</i> <span class="now">95%</span></span></span></b><span>of payroll completed on time</span></p>
       <div class="switch" role="group" aria-label="Show payroll before or after" data-switch="payroll">
         <button type="button" value="0" aria-pressed="false">Before</button>
         <button type="button" value="1" aria-pressed="true">After</button>
@@ -97,9 +97,9 @@
       <p class="stub"><span>AIO App and OneScreen</span><span>Closed</span></p>
       <h2>Cut the hours</h2>
       <p>Building one restaurant menu took most of a working day. I researched real use cases and wrote the feature requests that drove a full revamp of the menu tool.</p>
-      <p class="result"><b>6–7h <i aria-label="to">→</i> 2–4h</b><span>to build a menu</span></p>
+      <p class="result"><b class="tally" data-count="6,2;7,4|h"><span class="said">6–7 hours to 2–4 hours</span><span aria-hidden="true">6–7h <span class="then"><i>→</i> <span class="now">2–4h</span></span></span></b><span>to build a menu</span></p>
       <p>At OneScreen, each approval cycle ran for about five hours. I automated the workflow in n8n and Python.</p>
-      <p class="result"><b>5h <i aria-label="to">→</i> 1–3h</b><span>per approval cycle</span></p>
+      <p class="result"><b class="tally" data-count="5,1;5,3|h"><span class="said">5 hours to 1–3 hours</span><span aria-hidden="true">5h <span class="then"><i>→</i> <span class="now">1–3h</span></span></span></b><span>per approval cycle</span></p>
       <div class="switch" role="group" aria-label="Show hours before or after" data-switch="hours">
         <button type="button" value="0" aria-pressed="false">Before</button>
         <button type="button" value="1" aria-pressed="true">After</button>
@@ -118,7 +118,7 @@
         <button type="button" value="1" aria-pressed="false"><b>Map</b><span>The module’s structure, laid out visually in Notion</span></button>
         <button type="button" value="2" aria-pressed="false"><b>Define</b><span>Required features, with product managers</span></button>
       </div>
-      <p class="key">Still a wireframe, because it isn’t built yet. Choose a stage to light it up.</p>
+      <p class="key">Still a wireframe, because it isn’t built yet. Scroll or choose a stage to light it up.</p>
     </article>
   </section>
 
@@ -128,7 +128,7 @@
       <h2>Open the doors</h2>
       <p>Each launch goes from post-onboarding to live in two to three weeks: menu, payroll, marketing, inventory and delivery platforms. Nothing opens until POS, kiosks, online ordering and KitchenHub pass my checks.</p>
       <p>The team I lead has grown from four to eight. The platform now has more than 300 live accounts.</p>
-      <p class="result"><b><output id="launched" for="scrub">42</output> open</b><span>launched as a team since August 2026, none lost</span></p>
+      <p class="result"><b><output id="launched" for="scrub" aria-live="off">42</output> open</b><span>launched as a team since August 2026, none lost</span></p>
       <label class="scrub"><span>Open them yourself</span><input type="range" id="scrub" min="0" max="42" value="42"></label>
       <p class="key">Each shopfront is one restaurant.</p>
     </article>
@@ -177,7 +177,7 @@
       <h2 class="mid">Education</h2>
       <div class="degree" id="r-education">
         <p class="job"><b>BSc Industrial Engineering</b><span>Özyeğin University, Istanbul</span></p>
-        <p>40% merit scholarship. Final-year project for Fibabanka in a team of six, modelling server capacity and data transfer. <a href="fibabanka-capstone.pdf">Read the report (PDF, 2.5 MB)</a></p>
+        <p>40% merit scholarship. Final-year project for Fibabanka in a team of six, modelling server capacity and data transfer. Details on request.</p>
         <p class="dates">Feb 2020 to Jun 2024</p>
       </div>
 

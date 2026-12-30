@@ -22,47 +22,72 @@ function mark() {
 
 /* Scroll position to a place on the floor. Each stop holds still while its ticket is read. */
 const stops = $$('[data-stop]');
+const clamp = (v) => Math.min(1, Math.max(0, v));
 function where() {
-  const y = innerHeight / 2, tall = innerWidth <= 900;
-  const c = stops.map((s) => { const r = s.getBoundingClientRect(); return r.top + (tall && s.id === 'top' ? r.height - y : r.height * 0.5); });
+  const y = innerHeight / 2, tall = innerWidth <= 900, R = stops.map((s) => s.getBoundingClientRect());
+  const c = R.map((r, i) => r.top + (tall && !i ? r.height - y : r.height * 0.5));
+  // How far each stop holds: on wide screens, the whole time its ticket is pinned
+  const hold = (i, gap) => (tall ? gap * 0.28 : Math.max(0, (R[i].height - innerHeight) / 2) + innerHeight * 0.06);
   if (y <= c[0]) return 0;
   for (let i = 0; i < c.length - 1; i++) if (y < c[i + 1]) {
-    const u = Math.min(1, Math.max(0, ((y - c[i]) / (c[i + 1] - c[i]) - 0.28) / 0.44));
+    const gap = c[i + 1] - c[i], a = c[i] + hold(i, gap), b = c[i + 1] - hold(i + 1, gap), u = clamp((y - a) / Math.max(1, b - a));
     return i + u * u * (3 - 2 * u);
   }
   return c.length - 1;
 }
 
-/* Before and after. Each story plays once, on arrival. */
-const played = new Set();
-function set(name, value) {
-  $$(`[data-switch=${name}] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.value === String(value))));
-  floor?.set(name, value);
+/* Result numbers count along with the model */
+const tallies = $$('.tally').map((el) => {
+  const [ends, unit = ''] = el.dataset.count.split('|');
+  return { box: el.parentElement, now: $('.now', el), unit, ends: ends.split(';').map((e) => e.split(',').map(Number)), stop: el.closest('.stop').id };
+});
+function count(name, v) {
+  tallies.forEach((t) => {
+    if (t.stop !== name) return;
+    t.now.textContent = [...new Set(t.ends.map(([a, b]) => Math.round(a + (b - a) * v)))].join('–') + t.unit;
+    t.box.classList.toggle('early', v === 0); t.box.classList.toggle('done', v === 1);
+  });
 }
-$$('[data-switch] button').forEach((b) => b.addEventListener('click', () => { const n = b.closest('[data-switch]').dataset.switch; played.add(n); set(n, +b.value); }));
 
+/* Before and after. The floor opens on "before", and scrolling through a station takes it to "after". */
+const STORIES = ['queue', 'payroll', 'hours', 'catering', 'launches'].map((name) => ({ name, stop: $('#' + name), ticket: $('#' + name + ' .ticket'), v: -1, held: null }));
 const scrub = $('#scrub'), launched = $('#launched');
-let run = 0;
-function launch(n) { scrub.value = n; launched.textContent = n; }
-scrub.addEventListener('input', () => { cancelAnimationFrame(run); played.add('launches'); launch(scrub.value); floor?.set('launches', +scrub.value); });
+function press(name, value) { $$(`[data-switch=${name}] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.value === String(value)))); }
+function progress(s) {
+  const r = s.stop.getBoundingClientRect(), top = s.ticket.getBoundingClientRect().top / innerHeight;
+  // Catering has three stages instead of a before and after
+  if (s.name === 'catering') return Math.min(2, Math.floor(3 * (innerWidth <= 900 ? clamp((0.7 - top) / 0.45) : clamp(-r.top / Math.max(1, r.height - innerHeight)))));
+  if (innerWidth <= 900) return clamp((0.68 - top) / 0.22);
+  return clamp((-r.top / Math.max(1, r.height - innerHeight) - 0.18) / 0.5);
+}
+function show(s, v) {
+  s.v = v;
+  if (s.name === 'launches') { const n = Math.round(v * 42); scrub.value = n; launched.textContent = n; floor?.set('launches', n); }
+  else if (s.name === 'catering') { press(s.name, v); floor?.set(s.name, v); }
+  else { press(s.name, v); /* neither is marked while the number is still counting */ count(s.name, v); floor?.set(s.name, v); }
+}
+function tell() {
+  STORIES.forEach((s) => {
+    // A visitor's own choice stays until they scroll on
+    if (s.held !== null) { if (Math.abs(scrollY - s.held) < innerHeight * 0.2) return; s.held = null; }
+    const p = progress(s);
+    if (p !== s.v) show(s, p);
+  });
+}
+$$('[data-switch] button').forEach((b) => b.addEventListener('click', () => {
+  const n = b.closest('[data-switch]').dataset.switch, s = STORIES.find((x) => x.name === n);
+  if (s) { s.held = scrollY; show(s, +b.value); } else { press(n, b.value); floor?.set(n, +b.value); }
+}));
+scrub.addEventListener('input', () => { const s = STORIES.find((x) => x.name === 'launches'); s.held = scrollY; show(s, scrub.value / 42); });
 
-function arrive(t) {
-  const name = floor.names[Math.round(t)];
-  if (reduced || Math.abs(t - Math.round(t)) > 0.12 || played.has(name) || name === 'overview' || name === 'contact') return;
-  played.add(name);
-  ['queue', 'payroll', 'hours'].forEach((n) => { if (n !== name && played.has(n)) set(n, 1); });
-  if (name === 'catering') return;
-  if (name === 'launches') {
-    floor.set('launches', 0, true);
-    const start = performance.now() + 400;
-    const step = (now) => { const n = Math.min(42, Math.max(0, Math.floor((now - start) / 1000 * 14))); launch(n); if (n < 42) run = requestAnimationFrame(step); };
-    setTimeout(() => floor.set('launches', 42), 400); run = requestAnimationFrame(step); return;
-  }
-  floor.set(name, 0, true); set(name, 0); setTimeout(() => { if ($(`[data-switch=${name}] button[aria-pressed=true]`).value === '0') set(name, 1); }, 1100);
+// Pin each ticket in the middle of the space under the rail, or by its foot if it is taller than that
+function seat() {
+  const bar = $('.top').offsetHeight;
+  $$('.stop .ticket').forEach((t) => { const h = t.offsetHeight; t.style.setProperty('--seat', Math.min(Math.max(bar + 24, (innerHeight + bar - h) / 2), innerHeight - h - 16) + 'px'); });
 }
 
 /* Labels on the overview */
-const PINS = [['queue', 'Queue', '320 to 208 tickets'], ['payroll', 'Payroll', '95% on time'], ['hours', 'Hours', 'Menus in 2–4h'], ['catering', 'Catering', 'In progress'], ['launches', 'Launches', '42 open']];
+const PINS = [['queue', 'Queue', '320 tickets to 208'], ['payroll', 'Payroll', '50–60% to 95%'], ['hours', 'Hours', 'Menus: 6–7h to 2–4h'], ['catering', 'Catering', 'In progress'], ['launches', 'Launches', '0 to 42 open']];
 const pins = PINS.map(([id, label, note]) => {
   const a = document.createElement('a'); a.href = '#' + id; a.textContent = label;
   const s = document.createElement('small'); s.textContent = note; a.append(s); $('#pins').append(a); return a;
@@ -80,22 +105,24 @@ function placePins(t) {
 
 /* Where the model sits on screen, clear of the text */
 function frame(name, W, H) {
-  if (W <= 900) return name === 'overview' ? { cx: 0.5, cy: 0.92, w: 0.96, h: 0.6 } : { cx: 0.5, cy: 0.3, w: 0.94, h: 0.3 };
+  if (W <= 900) return name === 'overview' ? { cx: 0.5, cy: 0.92 + drop(W, H), w: 0.96, h: 0.6 } : { cx: 0.5, cy: 0.3, w: 0.94, h: 0.3 };
   const text = Math.min(W * 0.05, 80) + (name === 'overview' ? Math.min(430, W * 0.36) : 440), left = text / W, w = 1 - left;
   return { cx: left + w / 2 + (name === 'overview' ? 0.025 : 0), cy: 0.54, w: w * (name === 'overview' ? 0.99 : 0.88), h: 0.74 };
 }
 
-// On phones the model starts below the introduction and rises as you scroll
-const slide = () => (innerWidth <= 900 ? Math.min(1, scrollY / (innerHeight * 0.75)) * 0.38 : 0);
+// On phones and narrow windows the model starts below the introduction, however short the window, and rises as you scroll
+function drop(W, H) { const foot = $('.intro').getBoundingClientRect().bottom + scrollY; return clamp((foot + 20 + Math.min(W * 0.33, H * 0.3)) / H - 0.92); }
+const slide = () => (innerWidth <= 900 ? Math.min(1, scrollY / (innerHeight * 0.75)) * (0.38 + drop(innerWidth, innerHeight)) : 0);
 
 let ticking = false;
 function onScroll() {
   if (ticking) return; ticking = true;
-  requestAnimationFrame(() => { ticking = false; mark(); if (floor) { floor.slide(slide()); floor.go(where()); } });
+  requestAnimationFrame(() => { ticking = false; mark(); tell(); if (floor) { floor.slide(slide()); floor.go(where()); } });
 }
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', () => { floor?.resize(); onScroll(); });
-mark();
+addEventListener('resize', () => { floor?.resize(); seat(); onScroll(); });
+seat(); document.fonts?.ready.then(seat);
+mark(); tell();
 
 async function start() {
   if (navigator.connection?.saveData) { root.classList.add('flat-floor'); return; }
@@ -104,7 +131,9 @@ async function start() {
     const { createFloor } = await import('./floor.js');
     const canvas = $('#floor');
     floor = createFloor({ canvas, reduced, frame });
-    floor.onframe = (t) => { placePins(t); arrive(t); };
+    floor.onframe = placePins;
+    // Start from the state this scroll position calls for, with no catch-up animation
+    STORIES.forEach((s) => { show(s, progress(s)); floor.set(s.name, s.name === 'launches' ? Math.round(s.v * 42) : s.v, true); });
     floor.slide(slide());
     floor.jump(where());
     if (where() === 0) floor.open();
