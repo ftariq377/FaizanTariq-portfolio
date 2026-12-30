@@ -24,6 +24,7 @@ const STOPS = {
   hours: { at: [15, 2.0, -10.5], w: 6.6, h: 4.2, az: 0.36, el: 0.34 },
   catering: { at: [15.5, 1.8, 11.5], w: 6.4, h: 4.6, az: -0.45, el: 0.48 },
   launches: { at: [-7.5, 1.6, 11.5], w: 15.6, h: 6.4, az: 0.3, el: 0.42 },
+  career: { at: [34, 3, 3], w: 7.6, h: 5.2, az: 0.34, el: 0.4 },
   contact: { at: [-6.5, 1.2, 10], w: 17, h: 9, az: -0.42, el: 0.36 }
 };
 
@@ -217,10 +218,46 @@ export function createFloor({ canvas, reduced, frame }) {
     [body, awn, win, door].forEach((m) => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; });
   }
 
+  // Career: one platform per job, in date order. The route draws itself between them.
+  const road = new Group(); scene.add(road);
+  box(29, 1.4, 16, lam(C.slab), 45.5, -1.4, 4, road);
+  const JOBS = [['The Phoenix Practice', 0], ['Facto Investments', 1], ['SkilledForce', 2, 10], ['OneScreen', 3], ['AIO App', 4], ['Coopable, part-time', 4.8], ['AIO App, senior', 5, 8]];
+  const pads = JOBS.map(([name, m, crew = 0], i) => {
+    const side = i === 5, x = 34.4 + m * 4.5, y = 0.5 + Math.floor(m) * 0.9 - (side ? 1.5 : 0), z = side ? 7.6 : m % 2 ? 0.6 : 3;
+    const pad = box(3.4, y, 2.6, lam(C.plinth), x, 0, z, road), cap = box(3.4, 0.16, 2.6, lam(C.idle), x, y, z, road);
+    pad.userData.job = cap.userData.job = i;
+    const s = sign(name, 3.4, 0.62); s.position.set(x, y + 0.5, z + 1.34); road.add(s);
+    // Small figures: the team led in that job
+    if (crew) {
+      const men = inst(new CylinderGeometry(0.1, 0.17, 0.5, 10).translate(0, 0.25, 0), lam(C.white), crew, road), heads = inst(new SphereGeometry(0.13, 10, 8).translate(0, 0.62, 0), lam(C.white), crew, road);
+      for (let k = 0; k < crew; k++) [men, heads].forEach((g) => put(g, k, x - 1.2 + (k % 5) * 0.6, y + 0.16, z - 0.75 + Math.floor(k / 5) * 0.55));
+    }
+    const lamp = new Mesh(new SphereGeometry(0.24, 16, 12), new MeshBasicMaterial({ color: C.off })); lamp.position.set(x, y + 1.35, z); road.add(lamp);
+    box(0.08, 1.1, 0.08, lam(C.ink), x, y + 0.16, z, road);
+    return { x, y, z, pad, cap, lamp };
+  });
+  const LEGS = [[0, 1, 0], [1, 2, 1], [2, 3, 2], [3, 4, 3], [4, 5, 4], [4, 6, 5]], DOTS = 16;
+  const dots = inst(new BoxGeometry(0.2, 0.2, 0.2), new MeshBasicMaterial({ color: C.lamp }), LEGS.length * DOTS, road, false);
+  function drawCareer(v) {
+    LEGS.forEach(([a, b, from], l) => {
+      const A = pads[a], B = pads[b];
+      for (let k = 0; k < DOTS; k++) {
+        const t = (k + 0.5) / DOTS;
+        put(dots, l * DOTS + k, mix(A.x, B.x, t), mix(A.y, B.y, t) + 1.35 + Math.sin(t * Math.PI) * 0.9, mix(A.z, B.z, t), clamp((v - from) * DOTS - k));
+      }
+    });
+    dots.instanceMatrix.needsUpdate = true;
+    pads.forEach((p, i) => { const on = clamp((v - i) * 4 + 1); p.cap.material.color.set(C.idle).lerp(col2.set(C.heat), on); p.lamp.material.color.set(C.off).lerp(col2.set(C.lamp), on); });
+    // The camera follows the route
+    const i = Math.min(Math.floor(v), 5), A = pads[i], B = pads[i + 1], u = ease(v - i), at = STOPS.career.at;
+    at[0] = mix(A.x, B.x, u) + 1.6 * clamp(1 - v); at[1] = mix(A.y, B.y, u) + 0.4; at[2] = mix(A.z, B.z, u);
+  }
+
   // State: each value moves to its goal at a steady pace
   const st = {
     queue: { v: 1, goal: 1, rate: 1 / 2.2, draw: drawQueue }, payroll: { v: 1, goal: 1, rate: 1 / 2, draw: drawPayroll },
-    hours: { v: 1, goal: 1, rate: 1 / 1.6, draw: drawHours }, launches: { v: 42, goal: 42, rate: 14, draw: drawShops }
+    hours: { v: 1, goal: 1, rate: 1 / 1.6, draw: drawHours }, launches: { v: 42, goal: 42, rate: 14, draw: drawShops },
+    career: { v: 0, goal: 0, rate: 1.5, draw: drawCareer }
   };
   Object.values(st).forEach((s) => s.draw(s.v)); drawCatering();
   let pick = 0;
@@ -257,7 +294,12 @@ export function createFloor({ canvas, reduced, frame }) {
     sky.intensity = mix(1.75, 0.95, n); sky.color.set(0xffffff).lerp(col2.set(0x9db4e6), n);
     sun.intensity = mix(2.0, 0.6, n); sun.color.set(0xfff4e2).lerp(col2.set(0x9fb6ff), n);
     glow.forEach((l) => { l.intensity = n * 95 * (st.launches.v / 42); });
-    const line = [0, 0.17, 0.33, 0.47, 0.62, 0.83, 1], [bx, bz, ba] = onLine(mix(line[i], line[i + 1], u));
+    // The career route is only there while it is being visited, and takes the light with it
+    const away = curT > 5.5 && curT < 6.6, at = STOPS.career.at;
+    road.visible = curT > 4.2 && curT < 6.6;
+    sun.position.set(-26 + (away ? 45 : 0), 42, 24); sun.target.position.set(away ? 45 : 0, 0, 0); sun.target.updateMatrixWorld();
+    glow[0].position.set(away ? at[0] : -17, away ? at[1] + 4 : 4.6, away ? at[2] + 4 : 18);
+    const line = [0, 0.17, 0.33, 0.47, 0.62, 0.83, 1, 1], [bx, bz, ba] = onLine(mix(line[i], line[i + 1], u));
     slip.position.set(bx, 0, bz); slip.rotation.y = ba > 3 ? 0 : ba * 0.4 + (ba < 0 ? 0 : 0);
   }
   function tick(now) {
@@ -284,6 +326,7 @@ export function createFloor({ canvas, reduced, frame }) {
 
   const ray = new Raycaster(), m2 = new Vector2();
   const hits = names.slice(1, 6).map((n) => { const s = STOPS[n], m = new Mesh(new BoxGeometry(n === 'launches' ? 29 : 13, 6, n === 'launches' ? 12 : 9)); m.position.set(s.at[0], 3, s.at[2]); m.updateMatrixWorld(); m.name = n; return m; });
+  const caps = pads.flatMap((p) => [p.pad, p.cap]);
   const api = {
     names, resize,
     go(t) { goalT = clamp(t, 0, names.length - 1); wake(); },
@@ -293,6 +336,7 @@ export function createFloor({ canvas, reduced, frame }) {
     look(x, y) { if (!reduced) { tx = x; ty = y; wake(); } },
     pin(name) { const s = STOPS[name].at; v3.set(s[0], { queue: 6.6, payroll: 8.2, hours: 6.4, catering: 7.2, launches: 7.4 }[name], s[2]).project(camera); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H]; },
     hit(x, y) { ray.setFromCamera(m2.set(x / W * 2 - 1, 1 - y / H * 2), camera); return ray.intersectObjects(hits)[0]?.object.name; },
+    job(x, y) { if (!road.visible) return; ray.setFromCamera(m2.set(x / W * 2 - 1, 1 - y / H * 2), camera); return ray.intersectObjects(caps)[0]?.object.userData.job; },
     open() { if (!reduced) { intro = 1; began = performance.now(); dirty = true; wake(); } },
     info: () => renderer.info.render
   };
