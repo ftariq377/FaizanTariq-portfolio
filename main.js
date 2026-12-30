@@ -27,7 +27,7 @@ function where() {
   const y = innerHeight / 2, tall = innerWidth <= 900, R = stops.map((s) => s.getBoundingClientRect());
   const c = R.map((r, i) => r.top + (tall && !i ? r.height - y : r.height * 0.5));
   // How far each stop holds: on wide screens, the whole time its ticket is pinned
-  const hold = (i, gap) => (tall ? gap * 0.28 : Math.max(0, (R[i].height - innerHeight) / 2) + innerHeight * 0.06);
+  const hold = (i, gap) => (tall && stops[i].id !== 'career' ? gap * 0.28 : Math.max(0, (R[i].height - innerHeight) / 2) + innerHeight * 0.06);
   if (y <= c[0]) return 0;
   for (let i = 0; i < c.length - 1; i++) if (y < c[i + 1]) {
     const gap = c[i + 1] - c[i], a = c[i] + hold(i, gap), b = c[i + 1] - hold(i + 1, gap), u = clamp((y - a) / Math.max(1, b - a));
@@ -50,11 +50,26 @@ function count(name, v) {
 }
 
 /* Before and after. The floor opens on "before", and scrolling through a station takes it to "after". */
-const STORIES = ['queue', 'payroll', 'hours', 'catering', 'launches'].map((name) => ({ name, stop: $('#' + name), ticket: $('#' + name + ' .ticket'), v: -1, held: null }));
+const STORIES = ['queue', 'payroll', 'hours', 'catering', 'launches', 'career'].map((name) => ({ name, stop: $('#' + name), ticket: $('#' + name + ' .ticket'), v: -1, held: null }));
+/* The career route reads its facts from the job list further down */
+const ROUTE = [['r-phoenix', 'Phoenix'], ['r-facto', 'Facto'], ['r-skilledforce', 'SkilledForce'], ['r-onescreen', 'OneScreen'], ['r-associate', 'AIO App'], ['r-coopable', 'Coopable'], ['r-aio', 'AIO App, senior']].map(([id, name]) => {
+  const d = $('#' + id), b = document.createElement('button'); b.type = 'button'; b.textContent = name;
+  $('#route').append(b);
+  return { id, b, title: $('.job b', d).textContent, firm: $('.job span', d).textContent, dates: $('.dates', d).textContent, best: $('.best', d).textContent };
+});
+function visit(i) {
+  const j = ROUTE[i], card = $('#stopcard');
+  ROUTE.forEach((r, k) => { r.b.setAttribute('aria-pressed', String(k === i)); r.b.classList.toggle('past', k < i); });
+  $('b', card).textContent = j.title; $('.firm', card).textContent = `${j.firm}, ${j.dates}`; $('.best', card).textContent = j.best; $('a', card).hash = j.id;
+  const strip = $('#route'); if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: j.b.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + j.b.offsetWidth / 2, behavior: reduced ? 'auto' : 'smooth' });
+}
+ROUTE.forEach((r, i) => r.b.addEventListener('click', () => { const s = STORIES.find((x) => x.name === 'career'); s.held = scrollY; show(s, i); }));
 const scrub = $('#scrub'), launched = $('#launched');
 function press(name, value) { $$(`[data-switch=${name}] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.value === String(value)))); }
 function progress(s) {
-  const r = s.stop.getBoundingClientRect(), top = s.ticket.getBoundingClientRect().top / innerHeight;
+  const r = s.stop.getBoundingClientRect();
+  if (s.name === 'career') return Math.min(6, Math.floor(7 * clamp(-r.top / Math.max(1, r.height - innerHeight))));
+  const top = s.ticket.getBoundingClientRect().top / innerHeight;
   // Catering has three stages instead of a before and after
   if (s.name === 'catering') return Math.min(2, Math.floor(3 * (innerWidth <= 900 ? clamp((0.7 - top) / 0.45) : clamp(-r.top / Math.max(1, r.height - innerHeight)))));
   if (innerWidth <= 900) return clamp((0.68 - top) / 0.22);
@@ -63,6 +78,7 @@ function progress(s) {
 function show(s, v) {
   s.v = v;
   if (s.name === 'launches') { const n = Math.round(v * 42); scrub.value = n; launched.textContent = n; floor?.set('launches', n); }
+  else if (s.name === 'career') { visit(v); floor?.set(s.name, v); }
   else if (s.name === 'catering') { press(s.name, v); floor?.set(s.name, v); }
   else { press(s.name, v); /* neither is marked while the number is still counting */ count(s.name, v); floor?.set(s.name, v); }
 }
@@ -83,7 +99,7 @@ scrub.addEventListener('input', () => { const s = STORIES.find((x) => x.name ===
 // Pin each ticket in the middle of the space under the rail, or by its foot if it is taller than that
 function seat() {
   const bar = $('.top').offsetHeight;
-  $$('.stop .ticket').forEach((t) => { const h = t.offsetHeight; t.style.setProperty('--seat', Math.min(Math.max(bar + 24, (innerHeight + bar - h) / 2), innerHeight - h - 16) + 'px'); });
+  $$('.stop .ticket').forEach((t) => { const h = t.offsetHeight; t.style.setProperty('--seat', Math.min(Math.max(bar + 24, (innerHeight + bar - h) / 2), innerHeight - h - 16) + 'px'); t.style.setProperty('--low', innerHeight - h - 12 + 'px'); });
 }
 
 /* Labels on the overview */
@@ -141,8 +157,10 @@ async function start() {
     canvas.addEventListener('webglcontextlost', () => { floor = null; root.classList.remove('live'); root.classList.add('flat-floor'); $('#pins').hidden = true; });
     if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', (e) => {
       floor?.look(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+      if (e.target.id === 'career') e.target.style.cursor = floor?.job(e.clientX, e.clientY) >= 0 ? 'pointer' : '';
       if (e.target.id === 'top') e.target.style.cursor = floor?.hit(e.clientX, e.clientY) ? 'pointer' : '';
     }, { passive: true });
+    $('#career').addEventListener('click', (e) => { const n = e.target.id === 'career' ? floor?.job(e.clientX, e.clientY) : -1; if (n >= 0) location.hash = ROUTE[n].id; });
     $('#top').addEventListener('click', (e) => { const n = e.target.id === 'top' && floor?.hit(e.clientX, e.clientY); if (n) $('#' + n).scrollIntoView(); });
   } catch (e) { console.warn('3D floor unavailable, showing the still version.', e); root.classList.add('flat-floor'); }
 }

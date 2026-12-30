@@ -62,7 +62,7 @@ img{display:block;max-width:100%;height:auto}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--heat);outline-offset:3px}
 .stop.end{scroll-margin-top:0}
-#history,#hire{scroll-margin-top:110px}
+#history,#hire,.part{scroll-margin-top:110px}
 .skip{position:fixed;left:12px;top:-60px;z-index:20;background:var(--ink);color:#fff;padding:10px 16px}
 .skip:focus{top:12px;color:#fff}
 
@@ -74,7 +74,7 @@ button,input{font:inherit;color:inherit}
 /* The rail: navigation as tickets clipped to a steel bar */
 .top{position:fixed;inset:0 0 auto;z-index:10;height:var(--top);display:flex;align-items:flex-start;gap:28px;padding:0 max(20px,env(safe-area-inset-left));background:linear-gradient(#EEF2F1,#D5DDDC);border-bottom:1px solid #9FAEAC}
 .name{font:700 24px/64px "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none;white-space:nowrap}
-.top .btn{margin:12px 0 0 auto;flex:none}
+.top .btn{margin:12px 0 0;flex:none}.top [data-ask]{margin-left:auto}.top .btn+.btn{margin-left:-18px}
 .rail{display:flex;gap:6px;align-items:flex-start;margin-top:50px;min-width:0}
 .rail a{display:block;height:40px;padding:0 13px;line-height:38px;background:var(--paper);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;border:1px solid #AEBBB9;border-top:5px solid #7F8F8C;transition:height .25s,background .25s,color .25s}
 .rail a:hover{height:46px}
@@ -167,6 +167,77 @@ h1{font-size:clamp(68px,9.2vw,136px);line-height:.82;margin-left:-.04em}
 .mail{font-size:clamp(20px,2.2vw,24px);font-weight:600;overflow-wrap:anywhere}
 .end .actions{margin-top:20px}
 
+/* Career route */
+#career{min-height:360vh}
+.stopcard{display:grid;gap:3px;justify-items:start;padding:14px 16px;background:var(--steel);min-height:148px;align-content:start}
+.stopcard b{font-size:20px;line-height:1.25}.stopcard .firm{font-size:15px}.stopcard .best{font-weight:600;margin:4px 0}
+.route{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.route button,.chips button,.ask-try button{min-height:40px;padding:0 12px;border:2px solid var(--line);background:transparent;font-size:15px;font-weight:600;line-height:1.2;text-align:left;cursor:pointer}
+.route button.past{border-color:var(--soft)}
+.route button:hover,.chips button:hover,.ask-try button:hover{border-color:var(--ink)}
+.route button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--heat);border-color:var(--heat);color:#fff}
+
+/* Skills, with proof */
+.part{margin-top:clamp(96px,12vw,160px)!important}
+.map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 110px;margin-top:40px;align-items:start}
+.map-skills{display:grid;gap:22px}
+.map h3{margin-bottom:8px;font-size:16px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wires path{fill:none;stroke:var(--heat);stroke-width:2;stroke-dasharray:1;animation:draw .55s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.map-jobs{display:grid;gap:8px}
+.map-jobs li{padding:12px 16px;border-left:5px solid var(--line);transition:background .25s,border-color .25s}
+.map-jobs a{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;text-decoration:none}
+.map-jobs a:hover b{text-decoration:underline}
+.map-jobs b{font-weight:600}.map-jobs span{font-size:15px;color:var(--soft)}
+.map-jobs li:not(.on) b{color:var(--soft);font-weight:400}.map-jobs li:not(.on) p{display:none}
+.map-jobs li.on{background:var(--steel);border-color:var(--heat)}.map-jobs .on span{color:var(--ink)}
+.also{max-width:68ch;margin-top:28px;color:var(--soft)}
+
+/* Run an automation */
+.flow{margin-top:36px;padding:clamp(20px,3.4vw,40px);background:var(--ink);color:#fff}
+.flow-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.flow .switch{border-color:#fff}.flow .switch button{padding:0 16px;white-space:nowrap}.flow .switch button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.flow .btn{background:var(--heat);border-color:var(--heat);min-width:120px}.flow .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.flow :focus-visible{outline-color:var(--lamp)}
+.flow ol{display:grid;grid-template-columns:repeat(5,1fr);margin:44px 0 28px}
+.flow li{position:relative;display:grid;gap:12px;justify-items:center;text-align:center}
+.flow li+li:before,.flow li+li:after{content:"";position:absolute;top:23px;right:calc(50% + 24px);width:calc(100% - 48px);height:4px;background:#43524F}
+.flow li+li:after{background:var(--lamp);transform:scaleX(0);transform-origin:left}
+.flow li:is(.busy,.stuck,.done):after{transform:none;transition:transform .35s}
+.dot{display:grid;place-items:center;width:50px;height:50px;border:4px solid #63736F;border-radius:50%}
+.busy .dot{border-color:var(--lamp);background:var(--lamp)}
+.done .dot{border-color:var(--lamp)}.done .dot:before{content:"";width:18px;height:9px;margin-top:-6px;border:solid var(--lamp);border-width:0 0 4px 4px;transform:rotate(-45deg)}
+.stuck .dot{border-color:#FF8A6B;animation:stuck .85s ease-in-out infinite alternate}
+.stuck .dot:before{content:"";width:4px;height:14px;box-shadow:-5px 0 #FF8A6B,5px 0 #FF8A6B}
+@keyframes stuck{to{background:rgb(255 138 107/.35)}}
+.flow-say{min-height:3.1em;font-size:19px;font-weight:600;text-align:center}
+.flow-time{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;padding-top:22px;border-top:2px dashed #43524F}
+.flow-time div{opacity:.6;transition:opacity .4s}.flow-time .shown{opacity:1}
+.flow-time dd{font:700 clamp(32px,4.4vw,48px)/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.flow-note{margin-top:18px;font-size:15px;color:#C3CFCE}
+@media (max-width:620px){
+  .flow ol{grid-template-columns:1fr;gap:26px;margin:32px 0 24px}
+  .flow li{grid-template-columns:50px 1fr;justify-items:start;align-items:center;text-align:left}
+  .flow li+li:before,.flow li+li:after{top:-26px;left:23px;right:auto;width:4px;height:26px}
+  .flow li+li:after{transform:scaleY(0);transform-origin:top}
+  .flow-time dd{font-size:29px}.flow-say{text-align:left}.flow .switch{width:100%}.flow .switch button{padding:0 6px}.flow .btn{width:100%}
+}
+
+/* Ask my portfolio */
+#ask{width:min(640px,calc(100vw - 24px));height:fit-content;max-height:calc(100dvh - 24px);background:var(--paper)}
+#ask .cv-bar{border-bottom:2px dashed var(--line)}
+.ask-body{overflow:auto;padding:20px clamp(16px,4vw,28px) 24px}
+.ask-body label{font-weight:600}
+.ask-row{display:flex;gap:8px;margin-top:6px}
+.ask-row input{flex:1;min-width:0;height:48px;padding:0 14px;border:2px solid var(--ink);background:#fff}
+.ask-row input::placeholder{color:#5C6B68}
+.ask-try{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.ask-out:not(:empty){margin-top:20px;padding:18px 20px;background:var(--steel)}
+.ask-out p+p,.ask-out ul{margin-top:8px}.ask-q{font-size:15px}.ask-a{font-size:18px;font-weight:600;line-height:1.45}.ask-out li+li{margin-top:6px}
+.ask-note{margin-top:16px;font-size:15px;color:var(--soft)}
+
 dialog{width:min(900px,calc(100vw - 24px));height:min(1100px,calc(100dvh - 24px));max-width:none;max-height:none;padding:0;border:0;background:var(--steel);color:var(--ink)}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgb(20 30 34/.72)}
@@ -178,11 +249,11 @@ dialog::backdrop{background:rgb(20 30 34/.72)}
 .say.on{transform:translate(-50%,0);visibility:visible}
 .lock{overflow:hidden}
 
-@media (max-width:1120px){
-  .pins small{display:none}
+@media (max-width:1120px){.pins small{display:none}}
+@media (max-width:1260px){
   :root{--top:104px}
   .top{flex-wrap:wrap;gap:0 16px;align-content:flex-start}
-  .name{line-height:58px}.top .btn{margin-top:9px}
+  .name{line-height:58px}.top .btn{margin-top:9px}.top .btn+.btn{margin-left:-6px}
   .rail{order:3;width:calc(100% + 40px);margin:0 -20px;padding:0 20px;height:62px;margin-top:0;overflow-x:auto;scrollbar-width:none;align-self:auto}
   .rail::-webkit-scrollbar{display:none}
   .rail a{flex:none}
@@ -207,11 +278,16 @@ dialog::backdrop{background:rgb(20 30 34/.72)}
   .stub,.ticket h2{order:-3}.stop .result{order:-2;margin:0 0 12px}.switch,.steps,.scrub{order:-1}.steps{margin:0 0 4px}
   .stop .ticket h2{font-size:40px;margin-bottom:10px}.stub{margin-bottom:12px;padding-bottom:8px}
   .stop .result b{font-size:38px}.stop .key{order:-1;margin:8px 0 12px}.end .key,.end .actions{order:0}
-  #history,#hire{scroll-margin-top:130px}
+  #history,#hire,.part{scroll-margin-top:130px}
+  #career{min-height:330vh;padding-bottom:0}
+  #career .ticket{position:sticky;top:var(--low,50vh)}#career .key{order:0;margin:10px 0 0}
+  #career h2{position:absolute;clip-path:inset(50%)}
+  .stopcard{min-height:140px;padding:12px 14px}.stop .ticket .route{flex-wrap:nowrap;overflow-x:auto;margin:10px -20px 0;padding:3px 20px;scrollbar-width:none}.route button{flex:none}
+  .map{grid-template-columns:1fr}.wires{display:none}.map-jobs li:not(.on){display:none}.map-skills .map-jobs{margin:0}
   .about{grid-template-columns:1fr}.about picture{width:150px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*:before,*:after{transition:none!important}
+  *,*:before,*:after{transition:none!important;animation:none!important}
 }
-@media print{canvas,.top,.pins,.switch,.scrub,.key,dialog{display:none!important}.stop,.hero{min-height:0!important;padding:16px 0!important}}
+@media print{canvas,.top,.pins,.route,.wires,#automation,.switch,.scrub,.key,dialog{display:none!important}.stop,.hero{min-height:0!important;padding:16px 0!important}}
